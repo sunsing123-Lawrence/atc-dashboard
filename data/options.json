@@ -17,7 +17,8 @@
    "mm": 2100,
    "name_en": "Australian Dollar",
    "name_zh": "澳元 ^",
-   "cat": "外匯及利率期權"
+   "cat": "外匯及利率期權",
+   "alias": "AUDUSD 澳元期權"
   },
   {
    "exchange": "CME",
@@ -29,7 +30,8 @@
    "mm": 3360,
    "name_en": "Japanese Yen",
    "name_zh": "日元 ^",
-   "cat": "外匯及利率期權"
+   "cat": "外匯及利率期權",
+   "alias": "USDJPY 日圓期權"
   },
   {
    "exchange": "CME",
@@ -41,7 +43,8 @@
    "mm": 2040,
    "name_en": "British Pound",
    "name_zh": "英磅 ^",
-   "cat": "外匯及利率期權"
+   "cat": "外匯及利率期權",
+   "alias": "GBPUSD 英鎊期權"
   },
   {
    "exchange": "CME",
@@ -53,7 +56,8 @@
    "mm": 2520,
    "name_en": "Euro FX",
    "name_zh": "歐元 ^",
-   "cat": "外匯及利率期權"
+   "cat": "外匯及利率期權",
+   "alias": "EURUSD 歐元期權"
   },
   {
    "exchange": "NYMEX",
@@ -65,7 +69,8 @@
    "mm": 14206,
    "name_en": "Crude Oil",
    "name_zh": "原油",
-   "cat": "金屬及能源期權"
+   "cat": "金屬及能源期權",
+   "alias": "CRUDE 原油期權"
   },
   {
    "exchange": "COMEX",
@@ -77,7 +82,8 @@
    "mm": 28489,
    "name_en": "Silver",
    "name_zh": "白銀",
-   "cat": "金屬及能源期權"
+   "cat": "金屬及能源期權",
+   "alias": "SILVER 白銀期權"
   },
   {
    "exchange": "COMEX",
@@ -89,7 +95,8 @@
    "mm": 25870,
    "name_en": "Gold",
    "name_zh": "黃金",
-   "cat": "金屬及能源期權"
+   "cat": "金屬及能源期權",
+   "alias": "GOLD 黃金期權"
   },
   {
    "exchange": "CBOT",
