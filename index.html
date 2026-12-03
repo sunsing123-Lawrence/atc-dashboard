@@ -329,8 +329,8 @@
 
   // ---------- 期貨／期權共用表格 ----------
   var TABLES = {
-    futures: {root:"fxRoot",  url:"data/futures.json", data:null, kw:"", ex:"全部", opt:false},
-    options: {root:"optRoot", url:"data/options.json", data:null, kw:"", ex:"全部", opt:true}
+    futures: {root:"fxRoot",  url:"data/futures.json", data:null, kw:"", cat:"全部", opt:false},
+    options: {root:"optRoot", url:"data/options.json", data:null, kw:"", cat:"全部", opt:true}
   };
 
   function fmtNum(n){ return (n === null || n === undefined) ? "—" : Number(n).toLocaleString("en-US"); }
@@ -340,15 +340,15 @@
     if (!root) return;
     if (!st.data){ root.innerHTML = "載入中…"; return; }
     var items = st.data.items || [], meta = st.data.meta || {};
-    var exs = ["全部"].concat(Array.from(new Set(items.map(function(x){ return x.exchange; }))));
+    var cats = ["全部"].concat(Array.from(new Set(items.map(function(x){ return x.cat; }))));
     var kw = st.kw.trim().toLowerCase();
     var rows = items.filter(function(x){
-      if (st.ex !== "全部" && x.exchange !== st.ex) return false;
+      if (st.cat !== "全部" && x.cat !== st.cat) return false;
       if (!kw) return true;
-      return [x.name_zh, x.name_en, x.sp, x.exchange, x.size, x.underlying || ""].join(" ").toLowerCase().indexOf(kw) > -1;
+      return [x.name_zh, x.name_en, x.sp, x.exchange, x.cat, x.size].join(" ").toLowerCase().indexOf(kw) > -1;
     });
-    var chips = exs.map(function(e){
-      return '<button class="chip'+(e === st.ex ? " on" : "")+'" data-ex="'+e+'">'+e+'</button>';
+    var chips = cats.map(function(e){
+      return '<button class="chip'+(e === st.cat ? " on" : "")+'" data-cat="'+e+'">'+e+'</button>';
     }).join("");
     var head = "<th>產品</th><th>交易所</th><th>平台代號</th>"
 
@@ -379,7 +379,7 @@
     var inp = document.getElementById("q_"+key);
     inp.addEventListener("input", function(){ st.kw = inp.value; renderTable(key); inp.focus(); });
     root.querySelectorAll(".chip").forEach(function(b){
-      b.addEventListener("click", function(){ st.ex = b.dataset.ex; renderTable(key); });
+      b.addEventListener("click", function(){ st.cat = b.dataset.cat; renderTable(key); });
     });
   }
 
