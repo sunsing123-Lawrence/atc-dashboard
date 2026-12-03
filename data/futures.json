@@ -1,381 +1,455 @@
 {
  "meta": {
-  "source": "Google Drive／AI LC／工作平台／期貨／us_trading_factsheet.pdf",
+  "source": "Google Drive／AI LC／工作平台／futures.json／us_trading_factsheet.pdf",
   "effective": "2026-10-23",
-  "extracted": "2026-12-03 15:18",
+  "extracted": "2026-12-03 15:39",
   "count": 37,
-  "note": "按金為美元；未列交易時間（源檔多為合併儲存格）。"
+  "note": "按金為美元；分類按原檔段落。"
  },
  "items": [
   {
-   "name_zh": "燕麥",
-   "name_en": "Oats",
    "exchange": "CBOT",
    "sp": "ZO",
+   "code": "USOT",
    "size": "5,000 bushel 蒲式耳",
    "tick": "0.25=USD12.50",
    "im": 1650,
-   "mm": 1500
+   "mm": 1500,
+   "name_en": "Oats",
+   "name_zh": "燕麥",
+   "cat": "農產及食品"
   },
   {
-   "name_zh": "小麥",
-   "name_en": "Wheat",
    "exchange": "CBOT",
    "sp": "ZW",
+   "code": "USW",
    "size": "5,000 bushel 蒲式耳",
    "tick": "0.25=USD12.50",
    "im": 2706,
-   "mm": 2460
+   "mm": 2460,
+   "name_en": "Wheat",
+   "name_zh": "小麥",
+   "cat": "農產及食品"
   },
   {
-   "name_zh": "黃豆油",
-   "name_en": "Soybean Oil",
    "exchange": "CBOT",
    "sp": "ZL",
+   "code": "USBO",
    "size": "60,000 pounds 磅",
    "tick": "0.01=USD6.00",
    "im": 2772,
-   "mm": 2520
+   "mm": 2520,
+   "name_en": "Soybean Oil",
+   "name_zh": "黃豆油",
+   "cat": "農產及食品"
   },
   {
-   "name_zh": "黃豆粉",
-   "name_en": "Soybean Meal",
    "exchange": "CBOT",
    "sp": "ZM",
+   "code": "USBM",
    "size": "Short 100 ton 短噸",
    "tick": "0.1=USD10.00",
    "im": 2046,
-   "mm": 1860
+   "mm": 1860,
+   "name_en": "Soybean Meal",
+   "name_zh": "黃豆粉",
+   "cat": "農產及食品"
   },
   {
-   "name_zh": "黃豆",
-   "name_en": "Soybean",
    "exchange": "CBOT",
    "sp": "ZS",
+   "code": "USB",
    "size": "5,000 bushel 蒲式耳",
    "tick": "0.25=USD12.50",
    "im": 3036,
-   "mm": 2760
+   "mm": 2760,
+   "name_en": "Soybean",
+   "name_zh": "黃豆",
+   "cat": "農產及食品"
   },
   {
-   "name_zh": "玉米",
-   "name_en": "Corn",
    "exchange": "CBOT",
    "sp": "ZC",
+   "code": "USC",
    "size": "5,000 bushel 蒲式耳",
    "tick": "0.25=USD12.50",
    "im": 1452,
-   "mm": 1320
+   "mm": 1320,
+   "name_en": "Corn",
+   "name_zh": "玉米",
+   "cat": "農產及食品"
   },
   {
-   "name_zh": "鈀",
-   "name_en": "Palladium",
    "exchange": "NYMEX",
    "sp": "PA",
+   "code": "USPA",
    "size": "100 troy ounces 金衡制盎司",
    "tick": "0.1=USD10.00",
    "im": 16022,
-   "mm": 14566
+   "mm": 14566,
+   "name_en": "Palladium",
+   "name_zh": "鈀",
+   "cat": "金屬及能源"
   },
   {
-   "name_zh": "白金",
-   "name_en": "Platinum",
    "exchange": "NYMEX",
    "sp": "PL",
+   "code": "USPL",
    "size": "50 troy ounces 金衡制盎司",
    "tick": "0.1=USD5.00",
    "im": 10097,
-   "mm": 9180
+   "mm": 9180,
+   "name_en": "Platinum",
+   "name_zh": "白金",
+   "cat": "金屬及能源"
   },
   {
-   "name_zh": "銅",
-   "name_en": "Copper",
    "exchange": "COMEX",
    "sp": "HG",
+   "code": "USCU",
    "size": "25,000 pounds 磅",
    "tick": "0.05=USD12.50",
    "im": 17292,
-   "mm": 15720
+   "mm": 15720,
+   "name_en": "Copper",
+   "name_zh": "銅",
+   "cat": "金屬及能源"
   },
   {
-   "name_zh": "小白銀 ^",
-   "name_en": "Mini Silver",
    "exchange": "COMEX",
    "sp": "QI",
+   "code": "QI",
    "size": "2,500 troy ounces 金衡制盎司",
    "tick": "0.0125=USD31.25",
    "im": 15751,
-   "mm": 14320
+   "mm": 14320,
+   "name_en": "Mini Silver",
+   "name_zh": "小白銀 ^",
+   "cat": "金屬及能源"
   },
   {
-   "name_zh": "白銀",
-   "name_en": "Silver",
    "exchange": "COMEX",
    "sp": "SI",
+   "code": "USI",
    "size": "5,000 troy ounces 金衡制盎司",
    "tick": "0.005=USD25.00",
    "im": 31337,
-   "mm": 28489
+   "mm": 28489,
+   "name_en": "Silver",
+   "name_zh": "白銀",
+   "cat": "金屬及能源"
   },
   {
-   "name_zh": "微型黃金",
-   "name_en": "Micro Gold",
    "exchange": "COMEX",
    "sp": "MGC",
+   "code": "MGC",
    "size": "10 troy ounces 金衡制盎司",
    "tick": "0.10 USD1.00 =",
    "im": 2847,
-   "mm": 2589
+   "mm": 2589,
+   "name_en": "Micro Gold",
+   "name_zh": "微型黃金",
+   "cat": "金屬及能源"
   },
   {
-   "name_zh": "小黃金 ^",
-   "name_en": "Mini Gold",
    "exchange": "COMEX",
    "sp": "QO",
+   "code": "QO",
    "size": "50 troy ounces 金衡制盎司",
    "tick": "0.25=USD12.50",
    "im": 14300,
-   "mm": 13000
+   "mm": 13000,
+   "name_en": "Mini Gold",
+   "name_zh": "小黃金 ^",
+   "cat": "金屬及能源"
   },
   {
-   "name_zh": "黃金",
-   "name_en": "Gold",
    "exchange": "COMEX",
    "sp": "GC",
+   "code": "USGD",
    "size": "100 troy ounces 金衡制盎司",
    "tick": "0.1=USD10.00",
    "im": 28456,
-   "mm": 25870
+   "mm": 25870,
+   "name_en": "Gold",
+   "name_zh": "黃金",
+   "cat": "金屬及能源"
   },
   {
-   "name_zh": "天然氣",
-   "name_en": "Natural Gas",
    "exchange": "NYMEX",
    "sp": "NG",
+   "code": "USNG",
    "size": "10,000 mmBtu 100億英國熱量單位",
    "tick": "0.001=USD10.00",
    "im": 4538,
-   "mm": 4126
+   "mm": 4126,
+   "name_en": "Natural Gas",
+   "name_zh": "天然氣",
+   "cat": "金屬及能源"
   },
   {
-   "name_zh": "取暖油",
-   "name_en": "Heating Oil",
    "exchange": "NYMEX",
    "sp": "HO",
+   "code": "USHO",
    "size": "gallons 42,000 U.S. 美加侖",
    "tick": "0.0001=USD4.20",
    "im": 20568,
-   "mm": 18699
+   "mm": 18699,
+   "name_en": "Heating Oil",
+   "name_zh": "取暖油",
+   "cat": "金屬及能源"
   },
   {
-   "name_zh": "無鉛汽油",
-   "name_en": "Gasoline RBOB",
    "exchange": "NYMEX",
    "sp": "RB",
+   "code": "USUG",
    "size": "gallons 42,000 U.S. 美加侖",
    "tick": "0.0001=USD4.20",
    "im": 13225,
-   "mm": 12023
+   "mm": 12023,
+   "name_en": "Gasoline RBOB",
+   "name_zh": "無鉛汽油",
+   "cat": "金屬及能源"
   },
   {
-   "name_zh": "微型原油 ^",
-   "name_en": "Micro-Light Crude Oil",
    "exchange": "NYMEX",
    "sp": "MCL",
+   "code": "MCL",
    "size": "barrels 100 桶",
    "tick": "0.01=USD1.00",
    "im": 1247,
-   "mm": 1134
+   "mm": 1134,
+   "name_en": "Micro-Light Crude Oil",
+   "name_zh": "微型原油 ^",
+   "cat": "金屬及能源"
   },
   {
-   "name_zh": "小型原油 ^",
-   "name_en": "Mini-Light Crude Oil",
    "exchange": "NYMEX",
    "sp": "QM",
+   "code": "MUSO",
    "size": "500 barrels 桶",
    "tick": "0.025=USD12.50",
    "im": 6235,
-   "mm": 5669
+   "mm": 5669,
+   "name_en": "Mini-Light Crude Oil",
+   "name_zh": "小型原油 ^",
+   "cat": "金屬及能源"
   },
   {
-   "name_zh": "原油",
-   "name_en": "Light Crude Oil",
    "exchange": "NYMEX",
    "sp": "CL",
+   "code": "USO",
    "size": "barrels 1,000 桶",
    "tick": "0.01=USD10.00",
    "im": 15626,
-   "mm": 14206
+   "mm": 14206,
+   "name_en": "Light Crude Oil",
+   "name_zh": "原油",
+   "cat": "金屬及能源"
   },
   {
-   "name_zh": "微型羅素2000指數^",
-   "name_en": "Micro E-mini Russell Index 2000 Futures",
    "exchange": "CME",
    "sp": "M2K",
+   "code": "M2K",
    "size": "5 USD 美元",
-   "tick": "USD0.50 0.1=",
+   "tick": "0.1 = USD0.50",
    "im": 1421,
-   "mm": 1292
+   "mm": 1292,
+   "name_en": "Micro E-mini Russell Index 2000 Futures",
+   "name_zh": "微型羅素2000指數^",
+   "cat": "美國指數"
   },
   {
-   "name_zh": "小型羅素2000指數^",
-   "name_en": "E-mini Russell Index 2000 Futures",
    "exchange": "CME",
    "sp": "TY",
+   "code": "TY",
    "size": "50 USD 美元",
-   "tick": "USD5.00 0.1=",
+   "tick": "0.1 = USD5.00",
    "im": 14204,
-   "mm": 12913
+   "mm": 12913,
+   "name_en": "E-mini Russell Index 2000 Futures",
+   "name_zh": "小型羅素2000指數^",
+   "cat": "美國指數"
   },
   {
-   "name_zh": "日經225指數 (美元)^",
-   "name_en": "225 Nikkei (Dollar)",
    "exchange": "CME",
    "sp": "NKD",
+   "code": "NKD",
    "size": "5 USD 美元",
    "tick": "5=USD25.00",
    "im": 31513,
-   "mm": 28649
+   "mm": 28649,
+   "name_en": "225 Nikkei (Dollar)",
+   "name_zh": "日經225指數 (美元)^",
+   "cat": "美國指數"
   },
   {
-   "name_zh": "微型納斯達克指數 ^",
-   "name_en": "Micro-Nasdaq 100",
    "exchange": "CME",
    "sp": "MNQ",
+   "code": "MNQ",
    "size": "USD 2 美元",
    "tick": "0.25=USD0.50",
    "im": 5595,
-   "mm": 5087
+   "mm": 5087,
+   "name_en": "Micro-Nasdaq 100",
+   "name_zh": "微型納斯達克指數 ^",
+   "cat": "美國指數"
   },
   {
-   "name_zh": "小型納斯達克指數 ^",
-   "name_en": "Mini-Nasdaq 100",
    "exchange": "CME",
    "sp": "NQ",
+   "code": "MUSND",
    "size": "USD 20 美元",
    "tick": "0.25=USD5.00",
    "im": 55945,
-   "mm": 50860
+   "mm": 50860,
+   "name_en": "Mini-Nasdaq 100",
+   "name_zh": "小型納斯達克指數 ^",
+   "cat": "美國指數"
   },
   {
-   "name_zh": "微型標準普爾500指數 ^",
-   "name_en": "500^ Micro-S&P",
    "exchange": "CME",
    "sp": "MES",
+   "code": "MES",
    "size": "5 USD 美元",
    "tick": "0.25=USD1.25",
    "im": 3448,
-   "mm": 3135
+   "mm": 3135,
+   "name_en": "500^ Micro-S&P",
+   "name_zh": "微型標準普爾500指數 ^",
+   "cat": "美國指數"
   },
   {
-   "name_zh": "小型標準普爾500指數 ^",
-   "name_en": "500^ Mini-S&P",
    "exchange": "CME",
    "sp": "ES",
+   "code": "MUSSP",
    "size": "50 USD 美元",
    "tick": "0.25=USD12.50",
    "im": 34480,
-   "mm": 31346
+   "mm": 31346,
+   "name_en": "500^ Mini-S&P",
+   "name_zh": "小型標準普爾500指數 ^",
+   "cat": "美國指數"
   },
   {
-   "name_zh": "微型杜瓊斯工業指數 ^",
-   "name_en": "Micro E-mini Dow Jones",
    "exchange": "CBOT",
    "sp": "MYM",
+   "code": "MYM",
    "size": "0.5 USD 美元 0.5",
    "tick": "1=USD0.50",
    "im": 2023,
-   "mm": 1840
+   "mm": 1840,
+   "name_en": "Micro E-mini Dow Jones",
+   "name_zh": "微型杜瓊斯工業指數 ^",
+   "cat": "美國指數"
   },
   {
-   "name_zh": "小型杜瓊斯工業指數 ^",
-   "name_en": "Mini-Dow Index^ Jones",
    "exchange": "CBOT",
    "sp": "YM",
+   "code": "MUSDJ",
    "size": "5 USD 美元",
    "tick": "1=USD5.00",
    "im": 20220,
-   "mm": 18382
+   "mm": 18382,
+   "name_en": "Mini-Dow Index^ Jones",
+   "name_zh": "小型杜瓊斯工業指數 ^",
+   "cat": "美國指數"
   },
   {
-   "name_zh": "迷你歐元",
-   "name_en": "Mini Euro FX",
    "exchange": "CME",
    "sp": "E7",
+   "code": "E7",
    "size": "62,500 EUR 歐元",
    "tick": "0.0001=USD6.25",
    "im": 1386,
-   "mm": 1260
+   "mm": 1260,
+   "name_en": "Mini Euro FX",
+   "name_zh": "迷你歐元",
+   "cat": "外匯及利率"
   },
   {
-   "name_zh": "紐元",
-   "name_en": "Zealand Dollar New",
    "exchange": "CME",
    "sp": "6N",
+   "code": "NZ",
    "size": "100,000 NZD 紐元",
    "tick": "0.0001=USD10.00",
    "im": 1584,
-   "mm": 1440
+   "mm": 1440,
+   "name_en": "Zealand Dollar New",
+   "name_zh": "紐元",
+   "cat": "外匯及利率"
   },
   {
-   "name_zh": "加元",
-   "name_en": "Canadian Dollar",
    "exchange": "CME",
    "sp": "6C",
+   "code": "CD",
    "size": "CD 100,000 加元",
    "tick": "0.00005=USD5.00",
    "im": 1056,
-   "mm": 960
+   "mm": 960,
+   "name_en": "Canadian Dollar",
+   "name_zh": "加元",
+   "cat": "外匯及利率"
   },
   {
-   "name_zh": "澳元",
-   "name_en": "Australian Dollar",
    "exchange": "CME",
    "sp": "6A",
+   "code": "AD",
    "size": "100,000 AUD 澳元",
    "tick": "0.00005=USD5.00",
    "im": 2310,
-   "mm": 2100
+   "mm": 2100,
+   "name_en": "Australian Dollar",
+   "name_zh": "澳元",
+   "cat": "外匯及利率"
   },
   {
-   "name_zh": "瑞士法郎",
-   "name_en": "Swiss Franc",
    "exchange": "CME",
    "sp": "6S",
+   "code": "SF",
    "size": "125,000 SF 瑞士法郎",
    "tick": "0.0001=USD12.50",
    "im": 4752,
-   "mm": 4320
+   "mm": 4320,
+   "name_en": "Swiss Franc",
+   "name_zh": "瑞士法郎",
+   "cat": "外匯及利率"
   },
   {
-   "name_zh": "日元",
-   "name_en": "Japanese Yen",
    "exchange": "CME",
    "sp": "6J",
+   "code": "JY",
    "size": "12,500,000 JY 日元",
    "tick": "0.0000005=USD6.25",
    "im": 3696,
-   "mm": 3360
+   "mm": 3360,
+   "name_en": "Japanese Yen",
+   "name_zh": "日元",
+   "cat": "外匯及利率"
   },
   {
-   "name_zh": "英磅",
-   "name_en": "British Pound",
    "exchange": "CME",
    "sp": "6B",
+   "code": "BP",
    "size": "62,500 GBP 62,500英磅",
    "tick": "0.0001=USD6.25",
    "im": 2244,
-   "mm": 2040
+   "mm": 2040,
+   "name_en": "British Pound",
+   "name_zh": "英磅",
+   "cat": "外匯及利率"
   },
   {
-   "name_zh": "歐元",
-   "name_en": "Euro FX",
    "exchange": "CME",
    "sp": "6E",
+   "code": "EU",
    "size": "125,000 EUR 歐元",
    "tick": "0.00005=USD6.25",
    "im": 2772,
-   "mm": 2520
+   "mm": 2520,
+   "name_en": "Euro FX",
+   "name_zh": "歐元",
+   "cat": "外匯及利率"
   }
  ]
 }
