@@ -1,10 +1,10 @@
 {
  "meta": {
-  "source": "Google Drive／AI LC／工作平台／futures.json／us_trading_factsheet.pdf",
+  "source": "US：Google Drive／AI LC／工作平台／期貨／us_trading_factsheet.pdf；HK：英皇香港期貨保證金表（DEC 2026）＋ HKEX 合約細則",
   "effective": "2026-10-23",
-  "extracted": "2026-12-03 15:39",
-  "count": 37,
-  "note": "按金為美元；分類按原檔段落。"
+  "extracted": "2026-12-03 17:07",
+  "count": 39,
+  "note": "US 按金為美元；香港期貨按金為港元。分類按原檔段落（香港期貨新增）。"
  },
  "items": [
   {
@@ -17,7 +17,8 @@
    "mm": 1500,
    "name_en": "Oats",
    "name_zh": "燕麥",
-   "cat": "農產及食品"
+   "cat": "農產及食品",
+   "ccy": "USD"
   },
   {
    "exchange": "CBOT",
@@ -29,7 +30,8 @@
    "mm": 2460,
    "name_en": "Wheat",
    "name_zh": "小麥",
-   "cat": "農產及食品"
+   "cat": "農產及食品",
+   "ccy": "USD"
   },
   {
    "exchange": "CBOT",
@@ -41,7 +43,8 @@
    "mm": 2520,
    "name_en": "Soybean Oil",
    "name_zh": "黃豆油",
-   "cat": "農產及食品"
+   "cat": "農產及食品",
+   "ccy": "USD"
   },
   {
    "exchange": "CBOT",
@@ -53,7 +56,8 @@
    "mm": 1860,
    "name_en": "Soybean Meal",
    "name_zh": "黃豆粉",
-   "cat": "農產及食品"
+   "cat": "農產及食品",
+   "ccy": "USD"
   },
   {
    "exchange": "CBOT",
@@ -65,7 +69,8 @@
    "mm": 2760,
    "name_en": "Soybean",
    "name_zh": "黃豆",
-   "cat": "農產及食品"
+   "cat": "農產及食品",
+   "ccy": "USD"
   },
   {
    "exchange": "CBOT",
@@ -77,7 +82,8 @@
    "mm": 1320,
    "name_en": "Corn",
    "name_zh": "玉米",
-   "cat": "農產及食品"
+   "cat": "農產及食品",
+   "ccy": "USD"
   },
   {
    "exchange": "NYMEX",
@@ -89,7 +95,8 @@
    "mm": 14566,
    "name_en": "Palladium",
    "name_zh": "鈀",
-   "cat": "金屬及能源"
+   "cat": "金屬及能源",
+   "ccy": "USD"
   },
   {
    "exchange": "NYMEX",
@@ -101,7 +108,8 @@
    "mm": 9180,
    "name_en": "Platinum",
    "name_zh": "白金",
-   "cat": "金屬及能源"
+   "cat": "金屬及能源",
+   "ccy": "USD"
   },
   {
    "exchange": "COMEX",
@@ -113,7 +121,8 @@
    "mm": 15720,
    "name_en": "Copper",
    "name_zh": "銅",
-   "cat": "金屬及能源"
+   "cat": "金屬及能源",
+   "ccy": "USD"
   },
   {
    "exchange": "COMEX",
@@ -125,7 +134,8 @@
    "mm": 14320,
    "name_en": "Mini Silver",
    "name_zh": "小白銀 ^",
-   "cat": "金屬及能源"
+   "cat": "金屬及能源",
+   "ccy": "USD"
   },
   {
    "exchange": "COMEX",
@@ -137,7 +147,8 @@
    "mm": 28489,
    "name_en": "Silver",
    "name_zh": "白銀",
-   "cat": "金屬及能源"
+   "cat": "金屬及能源",
+   "ccy": "USD"
   },
   {
    "exchange": "COMEX",
@@ -149,7 +160,8 @@
    "mm": 2589,
    "name_en": "Micro Gold",
    "name_zh": "微型黃金",
-   "cat": "金屬及能源"
+   "cat": "金屬及能源",
+   "ccy": "USD"
   },
   {
    "exchange": "COMEX",
@@ -161,7 +173,8 @@
    "mm": 13000,
    "name_en": "Mini Gold",
    "name_zh": "小黃金 ^",
-   "cat": "金屬及能源"
+   "cat": "金屬及能源",
+   "ccy": "USD"
   },
   {
    "exchange": "COMEX",
@@ -173,7 +186,8 @@
    "mm": 25870,
    "name_en": "Gold",
    "name_zh": "黃金",
-   "cat": "金屬及能源"
+   "cat": "金屬及能源",
+   "ccy": "USD"
   },
   {
    "exchange": "NYMEX",
@@ -185,7 +199,8 @@
    "mm": 4126,
    "name_en": "Natural Gas",
    "name_zh": "天然氣",
-   "cat": "金屬及能源"
+   "cat": "金屬及能源",
+   "ccy": "USD"
   },
   {
    "exchange": "NYMEX",
@@ -197,7 +212,8 @@
    "mm": 18699,
    "name_en": "Heating Oil",
    "name_zh": "取暖油",
-   "cat": "金屬及能源"
+   "cat": "金屬及能源",
+   "ccy": "USD"
   },
   {
    "exchange": "NYMEX",
@@ -209,7 +225,8 @@
    "mm": 12023,
    "name_en": "Gasoline RBOB",
    "name_zh": "無鉛汽油",
-   "cat": "金屬及能源"
+   "cat": "金屬及能源",
+   "ccy": "USD"
   },
   {
    "exchange": "NYMEX",
@@ -221,7 +238,8 @@
    "mm": 1134,
    "name_en": "Micro-Light Crude Oil",
    "name_zh": "微型原油 ^",
-   "cat": "金屬及能源"
+   "cat": "金屬及能源",
+   "ccy": "USD"
   },
   {
    "exchange": "NYMEX",
@@ -233,7 +251,8 @@
    "mm": 5669,
    "name_en": "Mini-Light Crude Oil",
    "name_zh": "小型原油 ^",
-   "cat": "金屬及能源"
+   "cat": "金屬及能源",
+   "ccy": "USD"
   },
   {
    "exchange": "NYMEX",
@@ -245,7 +264,8 @@
    "mm": 14206,
    "name_en": "Light Crude Oil",
    "name_zh": "原油",
-   "cat": "金屬及能源"
+   "cat": "金屬及能源",
+   "ccy": "USD"
   },
   {
    "exchange": "CME",
@@ -257,7 +277,8 @@
    "mm": 1292,
    "name_en": "Micro E-mini Russell Index 2000 Futures",
    "name_zh": "微型羅素2000指數^",
-   "cat": "美國指數"
+   "cat": "美國指數",
+   "ccy": "USD"
   },
   {
    "exchange": "CME",
@@ -269,7 +290,8 @@
    "mm": 12913,
    "name_en": "E-mini Russell Index 2000 Futures",
    "name_zh": "小型羅素2000指數^",
-   "cat": "美國指數"
+   "cat": "美國指數",
+   "ccy": "USD"
   },
   {
    "exchange": "CME",
@@ -281,7 +303,8 @@
    "mm": 28649,
    "name_en": "225 Nikkei (Dollar)",
    "name_zh": "日經225指數 (美元)^",
-   "cat": "美國指數"
+   "cat": "美國指數",
+   "ccy": "USD"
   },
   {
    "exchange": "CME",
@@ -293,7 +316,8 @@
    "mm": 5087,
    "name_en": "Micro-Nasdaq 100",
    "name_zh": "微型納斯達克指數 ^",
-   "cat": "美國指數"
+   "cat": "美國指數",
+   "ccy": "USD"
   },
   {
    "exchange": "CME",
@@ -305,7 +329,8 @@
    "mm": 50860,
    "name_en": "Mini-Nasdaq 100",
    "name_zh": "小型納斯達克指數 ^",
-   "cat": "美國指數"
+   "cat": "美國指數",
+   "ccy": "USD"
   },
   {
    "exchange": "CME",
@@ -317,7 +342,8 @@
    "mm": 3135,
    "name_en": "500^ Micro-S&P",
    "name_zh": "微型標準普爾500指數 ^",
-   "cat": "美國指數"
+   "cat": "美國指數",
+   "ccy": "USD"
   },
   {
    "exchange": "CME",
@@ -329,7 +355,8 @@
    "mm": 31346,
    "name_en": "500^ Mini-S&P",
    "name_zh": "小型標準普爾500指數 ^",
-   "cat": "美國指數"
+   "cat": "美國指數",
+   "ccy": "USD"
   },
   {
    "exchange": "CBOT",
@@ -341,7 +368,8 @@
    "mm": 1840,
    "name_en": "Micro E-mini Dow Jones",
    "name_zh": "微型杜瓊斯工業指數 ^",
-   "cat": "美國指數"
+   "cat": "美國指數",
+   "ccy": "USD"
   },
   {
    "exchange": "CBOT",
@@ -353,7 +381,8 @@
    "mm": 18382,
    "name_en": "Mini-Dow Index^ Jones",
    "name_zh": "小型杜瓊斯工業指數 ^",
-   "cat": "美國指數"
+   "cat": "美國指數",
+   "ccy": "USD"
   },
   {
    "exchange": "CME",
@@ -365,7 +394,8 @@
    "mm": 1260,
    "name_en": "Mini Euro FX",
    "name_zh": "迷你歐元",
-   "cat": "外匯及利率"
+   "cat": "外匯及利率",
+   "ccy": "USD"
   },
   {
    "exchange": "CME",
@@ -377,7 +407,8 @@
    "mm": 1440,
    "name_en": "Zealand Dollar New",
    "name_zh": "紐元",
-   "cat": "外匯及利率"
+   "cat": "外匯及利率",
+   "ccy": "USD"
   },
   {
    "exchange": "CME",
@@ -389,7 +420,8 @@
    "mm": 960,
    "name_en": "Canadian Dollar",
    "name_zh": "加元",
-   "cat": "外匯及利率"
+   "cat": "外匯及利率",
+   "ccy": "USD"
   },
   {
    "exchange": "CME",
@@ -401,7 +433,8 @@
    "mm": 2100,
    "name_en": "Australian Dollar",
    "name_zh": "澳元",
-   "cat": "外匯及利率"
+   "cat": "外匯及利率",
+   "ccy": "USD"
   },
   {
    "exchange": "CME",
@@ -413,7 +446,8 @@
    "mm": 4320,
    "name_en": "Swiss Franc",
    "name_zh": "瑞士法郎",
-   "cat": "外匯及利率"
+   "cat": "外匯及利率",
+   "ccy": "USD"
   },
   {
    "exchange": "CME",
@@ -425,7 +459,8 @@
    "mm": 3360,
    "name_en": "Japanese Yen",
    "name_zh": "日元",
-   "cat": "外匯及利率"
+   "cat": "外匯及利率",
+   "ccy": "USD"
   },
   {
    "exchange": "CME",
@@ -437,7 +472,8 @@
    "mm": 2040,
    "name_en": "British Pound",
    "name_zh": "英磅",
-   "cat": "外匯及利率"
+   "cat": "外匯及利率",
+   "ccy": "USD"
   },
   {
    "exchange": "CME",
@@ -449,7 +485,34 @@
    "mm": 2520,
    "name_en": "Euro FX",
    "name_zh": "歐元",
-   "cat": "外匯及利率"
+   "cat": "外匯及利率",
+   "ccy": "USD"
+  },
+  {
+   "name_zh": "恒生指數期貨",
+   "name_en": "Hang Seng Index Futures",
+   "cat": "香港期貨",
+   "exchange": "HKFE",
+   "sp": "HSI",
+   "code": "HSI",
+   "size": "HK$50 × 每個指數點",
+   "tick": "1 點 = HK$50",
+   "im": 89940,
+   "mm": 74950,
+   "ccy": "HKD"
+  },
+  {
+   "name_zh": "小型恒生指數期貨",
+   "name_en": "Mini-Hang Seng Index Futures",
+   "cat": "香港期貨",
+   "exchange": "HKFE",
+   "sp": "MHI",
+   "code": "MHI",
+   "size": "HK$10 × 每個指數點",
+   "tick": "1 點 = HK$10",
+   "im": 17988,
+   "mm": 14990,
+   "ccy": "HKD"
   }
  ]
 }
