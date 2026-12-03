@@ -135,7 +135,8 @@
    "name_en": "Mini Silver",
    "name_zh": "小白銀 ^",
    "cat": "金屬及能源",
-   "ccy": "USD"
+   "ccy": "USD",
+   "alias": "SILVER 小白銀"
   },
   {
    "exchange": "COMEX",
@@ -148,7 +149,8 @@
    "name_en": "Silver",
    "name_zh": "白銀",
    "cat": "金屬及能源",
-   "ccy": "USD"
+   "ccy": "USD",
+   "alias": "SILVER 白銀"
   },
   {
    "exchange": "COMEX",
@@ -161,7 +163,8 @@
    "name_en": "Micro Gold",
    "name_zh": "微型黃金",
    "cat": "金屬及能源",
-   "ccy": "USD"
+   "ccy": "USD",
+   "alias": "GOLD 微型黃金"
   },
   {
    "exchange": "COMEX",
@@ -174,7 +177,8 @@
    "name_en": "Mini Gold",
    "name_zh": "小黃金 ^",
    "cat": "金屬及能源",
-   "ccy": "USD"
+   "ccy": "USD",
+   "alias": "GOLD 小黃金"
   },
   {
    "exchange": "COMEX",
@@ -187,7 +191,8 @@
    "name_en": "Gold",
    "name_zh": "黃金",
    "cat": "金屬及能源",
-   "ccy": "USD"
+   "ccy": "USD",
+   "alias": "GOLD 黃金"
   },
   {
    "exchange": "NYMEX",
@@ -239,7 +244,8 @@
    "name_en": "Micro-Light Crude Oil",
    "name_zh": "微型原油 ^",
    "cat": "金屬及能源",
-   "ccy": "USD"
+   "ccy": "USD",
+   "alias": "CRUDE 微型原油"
   },
   {
    "exchange": "NYMEX",
@@ -252,7 +258,8 @@
    "name_en": "Mini-Light Crude Oil",
    "name_zh": "小型原油 ^",
    "cat": "金屬及能源",
-   "ccy": "USD"
+   "ccy": "USD",
+   "alias": "CRUDE 小型原油"
   },
   {
    "exchange": "NYMEX",
@@ -265,7 +272,8 @@
    "name_en": "Light Crude Oil",
    "name_zh": "原油",
    "cat": "金屬及能源",
-   "ccy": "USD"
+   "ccy": "USD",
+   "alias": "CRUDE WTI 原油"
   },
   {
    "exchange": "CME",
@@ -278,7 +286,8 @@
    "name_en": "Micro E-mini Russell Index 2000 Futures",
    "name_zh": "微型羅素2000指數^",
    "cat": "美國指數",
-   "ccy": "USD"
+   "ccy": "USD",
+   "alias": "RUSSELL 羅素"
   },
   {
    "exchange": "CME",
@@ -330,7 +339,8 @@
    "name_en": "Mini-Nasdaq 100",
    "name_zh": "小型納斯達克指數 ^",
    "cat": "美國指數",
-   "ccy": "USD"
+   "ccy": "USD",
+   "alias": "NASDAQ 納指"
   },
   {
    "exchange": "CME",
@@ -356,7 +366,8 @@
    "name_en": "500^ Mini-S&P",
    "name_zh": "小型標準普爾500指數 ^",
    "cat": "美國指數",
-   "ccy": "USD"
+   "ccy": "USD",
+   "alias": "SPX S&P 標普"
   },
   {
    "exchange": "CBOT",
@@ -382,7 +393,8 @@
    "name_en": "Mini-Dow Index^ Jones",
    "name_zh": "小型杜瓊斯工業指數 ^",
    "cat": "美國指數",
-   "ccy": "USD"
+   "ccy": "USD",
+   "alias": "DOW 道指"
   },
   {
    "exchange": "CME",
@@ -395,7 +407,8 @@
    "name_en": "Mini Euro FX",
    "name_zh": "迷你歐元",
    "cat": "外匯及利率",
-   "ccy": "USD"
+   "ccy": "USD",
+   "alias": "EURUSD 迷你歐元"
   },
   {
    "exchange": "CME",
@@ -408,7 +421,8 @@
    "name_en": "Zealand Dollar New",
    "name_zh": "紐元",
    "cat": "外匯及利率",
-   "ccy": "USD"
+   "ccy": "USD",
+   "alias": "NZDUSD 紐元"
   },
   {
    "exchange": "CME",
@@ -421,7 +435,8 @@
    "name_en": "Canadian Dollar",
    "name_zh": "加元",
    "cat": "外匯及利率",
-   "ccy": "USD"
+   "ccy": "USD",
+   "alias": "USDCAD 加元"
   },
   {
    "exchange": "CME",
@@ -434,7 +449,8 @@
    "name_en": "Australian Dollar",
    "name_zh": "澳元",
    "cat": "外匯及利率",
-   "ccy": "USD"
+   "ccy": "USD",
+   "alias": "AUDUSD 澳元"
   },
   {
    "exchange": "CME",
@@ -447,7 +463,8 @@
    "name_en": "Swiss Franc",
    "name_zh": "瑞士法郎",
    "cat": "外匯及利率",
-   "ccy": "USD"
+   "ccy": "USD",
+   "alias": "USDCHF 瑞郎"
   },
   {
    "exchange": "CME",
@@ -460,7 +477,8 @@
    "name_en": "Japanese Yen",
    "name_zh": "日元",
    "cat": "外匯及利率",
-   "ccy": "USD"
+   "ccy": "USD",
+   "alias": "USDJPY 日圓"
   },
   {
    "exchange": "CME",
@@ -473,7 +491,8 @@
    "name_en": "British Pound",
    "name_zh": "英磅",
    "cat": "外匯及利率",
-   "ccy": "USD"
+   "ccy": "USD",
+   "alias": "GBPUSD 英鎊"
   },
   {
    "exchange": "CME",
@@ -486,7 +505,8 @@
    "name_en": "Euro FX",
    "name_zh": "歐元",
    "cat": "外匯及利率",
-   "ccy": "USD"
+   "ccy": "USD",
+   "alias": "EURUSD 歐元"
   },
   {
    "name_zh": "恒生指數期貨",
@@ -499,7 +519,8 @@
    "tick": "1 點 = HK$50",
    "im": 89940,
    "mm": 74950,
-   "ccy": "HKD"
+   "ccy": "HKD",
+   "alias": "HSI 恒指"
   },
   {
    "name_zh": "小型恒生指數期貨",
@@ -512,7 +533,8 @@
    "tick": "1 點 = HK$10",
    "im": 17988,
    "mm": 14990,
-   "ccy": "HKD"
+   "ccy": "HKD",
+   "alias": "MHI 小型恒指"
   },
   {
    "name_zh": "H股指數期貨",
@@ -525,7 +547,8 @@
    "tick": "1 點 = HK$50",
    "im": 34800,
    "mm": 29000,
-   "ccy": "HKD"
+   "ccy": "HKD",
+   "alias": "HHI 國企"
   },
   {
    "name_zh": "小型H股指數期貨",
@@ -538,7 +561,8 @@
    "tick": "1 點 = HK$10",
    "im": 6960,
    "mm": 5800,
-   "ccy": "HKD"
+   "ccy": "HKD",
+   "alias": "MCH 小型國企"
   },
   {
    "name_zh": "美元兌人民幣(香港)期貨",
@@ -551,7 +575,8 @@
    "tick": "RMB 0.0001 = RMB 10",
    "im": 11184,
    "mm": 9320,
-   "ccy": "CNY"
+   "ccy": "CNY",
+   "alias": "USDCNH 人民幣"
   },
   {
    "name_zh": "中華交易服務中國120指數期貨",
@@ -564,7 +589,8 @@
    "tick": "0.5 點 = HK$25",
    "im": 18132,
    "mm": 15110,
-   "ccy": "HKD"
+   "ccy": "HKD",
+   "alias": "CHH 中國120"
   },
   {
    "name_zh": "恒生科技指數期貨",
@@ -577,7 +603,8 @@
    "tick": "1 點 = HK$50",
    "im": 22740,
    "mm": 18950,
-   "ccy": "HKD"
+   "ccy": "HKD",
+   "alias": "HTI 科指 恒生科技"
   }
  ]
 }
