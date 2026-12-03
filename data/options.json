@@ -1,121 +1,131 @@
 {
  "meta": {
-  "source": "Google Drive／AI LC／工作平台／期權／us_options_trading_factsheet.pdf",
+  "source": "Google Drive／AI LC／工作平台／options.json／us_options_trading_factsheet.pdf",
   "effective": "2026-10-23",
-  "extracted": "2026-12-03 15:18",
+  "extracted": "2026-12-03 15:39",
   "count": 10,
-  "note": "按金為美元；合約乘數／相關資產見「相關資產」欄。"
+  "note": "按金為美元；分類按原檔段落。"
  },
  "items": [
   {
-   "name_zh": "澳元 ^",
-   "name_en": "Australian Dollar",
    "exchange": "CME",
    "sp": "OADU",
-   "underlying": "Australian One CME Dollar futures contract 澳元期貨 張 CME 一",
+   "code": "ADU",
    "size": "100,000 AUD 澳元",
    "tick": "0.00005=USD5.00",
    "im": 2310,
-   "mm": 2100
+   "mm": 2100,
+   "name_en": "Australian Dollar",
+   "name_zh": "澳元 ^",
+   "cat": "外匯及利率期權"
   },
   {
-   "name_zh": "日元 ^",
-   "name_en": "Japanese Yen",
    "exchange": "CME",
    "sp": "OJPU",
-   "underlying": "futures One CME Japanese contract 日元期貨 張 CME 一",
+   "code": "JPU",
    "size": "12,500,000 JY 日元",
    "tick": "12.50 0.000001=USD",
    "im": 3696,
-   "mm": 3360
+   "mm": 3360,
+   "name_en": "Japanese Yen",
+   "name_zh": "日元 ^",
+   "cat": "外匯及利率期權"
   },
   {
-   "name_zh": "英磅 ^",
-   "name_en": "British Pound",
    "exchange": "CME",
    "sp": "OGBU",
-   "underlying": "British Pound One CME futures contract 英磅期貨 張 CME 一",
+   "code": "GBU",
    "size": "62,500 GBP 62,500英磅",
    "tick": "0.0001=USD6.25",
    "im": 2244,
-   "mm": 2040
+   "mm": 2040,
+   "name_en": "British Pound",
+   "name_zh": "英磅 ^",
+   "cat": "外匯及利率期權"
   },
   {
-   "name_zh": "歐元 ^",
-   "name_en": "Euro FX",
    "exchange": "CME",
    "sp": "OEUU",
-   "underlying": "futures One CME Euro FX contract 歐元期貨 張 CME 一",
+   "code": "EUU",
    "size": "125,000 EUR 歐元",
    "tick": "12.50 0.0001=USD",
    "im": 2772,
-   "mm": 2520
+   "mm": 2520,
+   "name_en": "Euro FX",
+   "name_zh": "歐元 ^",
+   "cat": "外匯及利率期權"
   },
   {
-   "name_zh": "原油",
-   "name_en": "Crude Oil",
    "exchange": "NYMEX",
    "sp": "OCL",
-   "underlying": "Crude Oil One NYMEX futures contract 原油期貨 張 NYMEX 一",
+   "code": "USOO",
    "size": "barrels 1,000 桶",
    "tick": "0.01=USD10.00",
    "im": 15626,
-   "mm": 14206
+   "mm": 14206,
+   "name_en": "Crude Oil",
+   "name_zh": "原油",
+   "cat": "金屬及能源期權"
   },
   {
-   "name_zh": "白銀",
-   "name_en": "Silver",
    "exchange": "COMEX",
    "sp": "OSI",
-   "underlying": "Silver One COMEX futures contract 白銀期貨 張 COMEX 一",
+   "code": "USIO",
    "size": "5,000 troy ounces 5,000 金衡制盎司",
    "tick": "5.00 0.001=USD",
    "im": 31337,
-   "mm": 28489
+   "mm": 28489,
+   "name_en": "Silver",
+   "name_zh": "白銀",
+   "cat": "金屬及能源期權"
   },
   {
-   "name_zh": "黃金",
-   "name_en": "Gold",
    "exchange": "COMEX",
    "sp": "OGC",
-   "underlying": "Gold futures One COMEX contract 黃金期貨 張 COMEX 一",
+   "code": "USGDO",
    "size": "100 troy ounces 金衡制盎司",
    "tick": "0.1=USD10.00",
    "im": 28456,
-   "mm": 25870
+   "mm": 25870,
+   "name_en": "Gold",
+   "name_zh": "黃金",
+   "cat": "金屬及能源期權"
   },
   {
-   "name_zh": "小麥",
-   "name_en": "Wheat",
    "exchange": "CBOT",
    "sp": "OZW",
-   "underlying": "Wheat futures One CBOT contract 小麥期貨 張 CBOT 一",
+   "code": "USW",
    "size": "5,000 bushel 蒲式耳",
    "tick": "0.125=USD 6.25",
    "im": 2706,
-   "mm": 2460
+   "mm": 2460,
+   "name_en": "Wheat",
+   "name_zh": "小麥",
+   "cat": "農產及食品期權"
   },
   {
-   "name_zh": "玉米",
-   "name_en": "Corn",
    "exchange": "CBOT",
    "sp": "OZC",
-   "underlying": "futures One CBOT Corn contract 玉米期貨 張 CBOT 一",
+   "code": "USC",
    "size": "5,000 bushel 蒲式耳",
    "tick": "0.125=USD 6.25",
    "im": 1452,
-   "mm": 1320
+   "mm": 1320,
+   "name_en": "Corn",
+   "name_zh": "玉米",
+   "cat": "農產及食品期權"
   },
   {
-   "name_zh": "黃豆",
-   "name_en": "Soybean",
    "exchange": "CBOT",
    "sp": "OZS",
-   "underlying": "Soybean One CBOT futures contract 大豆期貨 張 CBOT 一",
+   "code": "USB",
    "size": "5,000 bushel 蒲式耳",
    "tick": "0.125=USD 6.25",
    "im": 3036,
-   "mm": 2760
+   "mm": 2760,
+   "name_en": "Soybean",
+   "name_zh": "黃豆",
+   "cat": "農產及食品期權"
   }
  ]
 }
