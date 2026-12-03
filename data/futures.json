@@ -572,7 +572,7 @@
    "sp": "CUS",
    "code": "CUS",
    "size": "US$100,000",
-   "tick": "RMB 0.0001 = RMB 10",
+   "tick": "0.0001 = RMB 10",
    "im": 11184,
    "mm": 9320,
    "ccy": "CNY",
