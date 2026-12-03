@@ -285,6 +285,7 @@
     other:   {title:"其它",  sub:"報告歸檔、工具箱、課堂筆記", body:null}
   };
 
+  var CURRENT = null;
   var panel = document.getElementById("panel");
   var pTitle = document.getElementById("pTitle");
   var pSub = document.getElementById("pSub");
@@ -301,7 +302,7 @@
       ? s.body
       : '<strong>暫時未有資料</strong>版面已預留，等你話我知要放咩內容。';
     pBody.classList.toggle("empty", !s.body);
-    panel.classList.add("on");
+    CURRENT = key;    panel.classList.add("on");
     if (key === "futures") loadFutures();
     if (key === "stocks") loadStocks();
     if (key === "options") loadOptions();
@@ -314,6 +315,15 @@
   });
   document.getElementById("backBtn").addEventListener("click", function(){
     panel.classList.remove("on");
+    // 重設該分頁嘅搜尋與篩選，下次打開係完整清單
+    if (CURRENT && TABLES[CURRENT]){
+      TABLES[CURRENT].kw = "";
+      TABLES[CURRENT].cat = "全部";
+    }
+    // 清空首頁搜尋並恢復六張卡
+    if (q){ q.value = ""; }
+    if (typeof filter === "function"){ filter(); }
+    CURRENT = null;
     history.replaceState(null, "", " ");
     window.scrollTo({top:0, behavior:"smooth"});
   });
@@ -374,7 +384,7 @@
       TABLES[x.sec].kw = x.kw;
       renderTable(x.sec);
     }
-    q.value = ""; renderHits("");
+    q.value = ""; renderHits(""); if (typeof filter === "function") filter();
     setTimeout(function(){
       var pnl = document.getElementById("panel");
       if (pnl) pnl.scrollIntoView({behavior:"smooth", block:"start"});
