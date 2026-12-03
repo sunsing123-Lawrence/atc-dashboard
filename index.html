@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f8fa">
+<title>工作平台｜AI Trade Cafe</title>
+<style>
+  :root{
+    --bg:#f6f7f9;
+    --card:#ffffff;
+    --ink:#1b2430;
+    --ink-2:#5b6675;
+    --ink-3:#8b95a3;
+    --line:#e6e9ef;
+    --navy:#1f3a68;
+    --navy-soft:#eef2f8;
+    --gold:#b8860b;
+    --shadow:0 1px 2px rgba(16,24,40,.05), 0 8px 24px rgba(16,24,40,.05);
+    --radius:16px;
+  }
+  html[data-theme="dark"]{
+    --bg:#11151b;
+    --card:#171d26;
+    --ink:#e8edf5;
+    --ink-2:#a9b4c4;
+    --ink-3:#7c8798;
+    --line:#242c38;
+    --navy:#8fb0e0;
+    --navy-soft:#1b2431;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.25);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+    transition:background .2s ease,color .2s ease;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 18px 56px}
+
+  /* header */
+  header{display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+  .logo{width:40px;height:40px;border-radius:12px;background:var(--navy);display:grid;place-items:center;flex:0 0 auto}
+  .logo svg{width:22px;height:22px;stroke:#fff}
+  .brand{font-size:17px;font-weight:700;letter-spacing:.2px}
+  .brand small{display:block;font-size:12px;font-weight:400;color:var(--ink-3);letter-spacing:0}
+  .spacer{flex:1}
+  .icon-btn{
+    width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--card);
+    display:grid;place-items:center;cursor:pointer;color:var(--ink-2);
+    transition:transform .12s ease,border-color .12s ease;
+  }
+  .icon-btn:hover{transform:translateY(-1px);border-color:var(--navy)}
+  .icon-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  /* search */
+  .search{
+    display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:11px 14px;margin-bottom:20px;box-shadow:var(--shadow);
+  }
+  .search svg{width:18px;height:18px;stroke:var(--ink-3);fill:none;stroke-width:1.8;stroke-linecap:round}
+  .search input{
+    flex:1;border:0;outline:0;background:transparent;color:var(--ink);font-size:14.5px;
+    font-family:inherit;
+  }
+  .search kbd{
+    font-family:inherit;font-size:11px;color:var(--ink-3);border:1px solid var(--line);
+    border-radius:6px;padding:2px 6px;background:var(--bg);
+  }
+  @media(max-width:620px){
+    .search kbd{display:none}
+    .search input{font-size:15px}
+    .wrap{padding:16px 14px 44px}
+  }
+
+  /* tiles */
+  .section-label{font-size:12.5px;color:var(--ink-3);margin:4px 0 12px;letter-spacing:.3px}
+  .tiles{display:grid;gap:14px;grid-template-columns:repeat(5,1fr)}
+  @media(max-width:900px){.tiles{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:620px){.tiles{grid-template-columns:repeat(2,1fr)}}
+
+  .tile{
+    position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 16px 16px;cursor:pointer;text-align:left;font-family:inherit;color:inherit;
+    box-shadow:var(--shadow);transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease;
+    display:flex;flex-direction:column;gap:10px;min-height:132px;
+  }
+  .tile:hover{transform:translateY(-2px);border-color:var(--navy);box-shadow:0 10px 28px rgba(31,58,104,.10)}
+  .tile .ico{
+    width:42px;height:42px;border-radius:12px;background:var(--navy-soft);display:grid;place-items:center;
+  }
+  .tile .ico svg{width:22px;height:22px;stroke:var(--navy);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .tile h3{margin:0;font-size:15.5px;font-weight:700;letter-spacing:.2px}
+  .tile p{margin:0;font-size:12.5px;color:var(--ink-3);line-height:1.5}
+  .tile[data-empty="1"] .ico{background:var(--bg)}
+  .badge{
+    position:absolute;top:12px;right:12px;font-size:10.5px;color:var(--ink-3);
+    border:1px solid var(--line);border-radius:999px;padding:1px 8px;background:var(--bg);
+  }
+
+  /* panel */
+  .panel{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:26px 22px;display:none}
+  .panel.on{display:block;animation:fade .18s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .panel-head{display:flex;align-items:center;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+  .panel-head .ico{width:38px;height:38px;border-radius:11px;background:var(--navy-soft);display:grid;place-items:center}
+  .panel-head .ico svg{width:20px;height:20px;stroke:var(--navy);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .panel-head h2{margin:0;font-size:18px}
+  .panel-sub{color:var(--ink-3);font-size:13px;margin:0 0 18px}
+  .empty{
+    border:1px dashed var(--line);border-radius:12px;padding:30px 18px;text-align:center;color:var(--ink-3);
+    font-size:13.5px;background:linear-gradient(0deg,var(--bg),var(--bg)) padding-box;
+  }
+  .empty strong{display:block;color:var(--ink-2);font-size:14px;margin-bottom:4px}
+  .back{
+    border:1px solid var(--line);background:var(--card);color:var(--ink-2);border-radius:10px;
+    padding:7px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;margin-left:auto;
+  }
+  .back:hover{border-color:var(--navy);color:var(--navy)}
+
+  footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink-3);font-size:11.5px;line-height:1.8}
+  .updated{font-size:11.5px;color:var(--ink-3);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 17l5-6 4 3 5-7 4 4"/><path d="M3 21h18"/>
+      </svg>
+    </div>
+    <div class="brand">工作平台<small>AI Trade Cafe ・ 陳Sir</small></div>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="themeBtn" title="切換深／淺色" aria-label="切換主題">
+      <svg viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </header>
+
+  <div class="search">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="搜尋代號、名稱或關鍵字…（例如 700、黃金、EURUSD）" autocomplete="off">
+    <kbd>Ctrl K</kbd>
+  </div>
+
+  <div class="section-label">五個分類</div>
+  <div class="tiles" id="tiles">
+
+    <button class="tile" data-key="stocks" data-search="股票 港股 美股 持倉 恒指 自選">
+      <span class="badge">規劃中</span>
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 4-6"/></svg></span>
+      <h3>股票</h3>
+      <p>港股美股自選、持倉、公告</p>
+    </button>
+
+    <button class="tile" data-key="futures" data-search="期貨 期貨合約 LME CME SGX MT5 保證金 時段">
+      <span class="badge">規劃中</span>
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/><circle cx="8" cy="7" r="1.4"/><circle cx="14" cy="12" r="1.4"/><circle cx="10" cy="17" r="1.4"/></svg></span>
+      <h3>期貨</h3>
+      <p>LME／CME／SGX 合約規格</p>
+    </button>
+
+    <button class="tile" data-key="metals" data-search="金銀 黃金 白銀 金價 銀價 金銀比 ETF">
+      <span class="badge">優先</span>
+      <span class="ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7"/><path d="M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></svg></span>
+      <h3>金銀</h3>
+      <p>金銀價、金銀比、相關 ETF</p>
+    </button>
+
+    <button class="tile" data-key="fx" data-search="外匯 外滙 貨幣 匯率 美元 歐元 日圓 央行 利率">
+      <span class="badge">優先</span>
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg></span>
+      <h3>外匯</h3>
+      <p>主要貨幣對、央行利率</p>
+    </button>
+
+    <button class="tile" data-key="other" data-search="其它 其他 報告 筆記 工具 計算機 課堂">
+      <span class="badge">規劃中</span>
+      <span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg></span>
+      <h3>其它</h3>
+      <p>報告歸檔、工具箱、筆記</p>
+    </button>
+
+  </div>
+
+  <div class="panel" id="panel">
+    <div class="panel-head">
+      <span class="ico" id="pIco"></span>
+      <h2 id="pTitle">—</h2>
+      <button class="back" id="backBtn">返回</button>
+    </div>
+    <p class="panel-sub" id="pSub"></p>
+    <div class="empty" id="pBody">
+      <strong>暫時未有資料</strong>
+      版面已預留，等你話我知要放咩內容。
+    </div>
+  </div>
+
+  <div class="updated">資料時間：— ｜ 每日更新一次（未接數據）</div>
+
+  <footer>
+    本頁只供學習及資訊整理，非投資建議，亦不構成買賣指示。<br>
+    所有數字日後接入時會標明來源與時間（HKT）；買賣決定由你自己負責。
+  </footer>
+
+</div>
+
+<script>
+  // 主題
+  var root = document.documentElement;
+  var saved = localStorage.getItem("atc-theme");
+  if (saved) root.setAttribute("data-theme", saved);
+  document.getElementById("themeBtn").addEventListener("click", function(){
+    var now = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", now);
+    localStorage.setItem("atc-theme", now);
+  });
+
+  // 分類內容（暫時全部留空，等你話我知）
+  var SECTIONS = {
+    stocks:  {title:"股票",  sub:"港股／美股自選、持倉、公告與回購", body:null},
+    futures: {title:"期貨",  sub:"LME／CME／SGX 合約規格、交易時段、保證金", body:null},
+    metals:  {title:"金銀",  sub:"金價、銀價、金銀比、相關 ETF", body:null},
+    fx:      {title:"外匯",  sub:"主要貨幣對、央行利率、下次議息", body:null},
+    other:   {title:"其它",  sub:"報告歸檔、工具箱、課堂筆記", body:null}
+  };
+
+  var panel = document.getElementById("panel");
+  var pTitle = document.getElementById("pTitle");
+  var pSub = document.getElementById("pSub");
+  var pBody = document.getElementById("pBody");
+  var pIco = document.getElementById("pIco");
+
+  function openSection(key){
+    var s = SECTIONS[key]; if(!s) return;
+    var tile = document.querySelector('.tile[data-key="'+key+'"]');
+    pIco.innerHTML = tile.querySelector(".ico").innerHTML;
+    pTitle.textContent = s.title;
+    pSub.textContent = s.sub;
+    pBody.innerHTML = s.body
+      ? s.body
+      : '<strong>暫時未有資料</strong>版面已預留，等你話我知要放咩內容。';
+    panel.classList.add("on");
+    panel.scrollIntoView({behavior:"smooth", block:"start"});
+    history.replaceState(null, "", "#"+key);
+  }
+
+  document.querySelectorAll(".tile").forEach(function(t){
+    t.addEventListener("click", function(){ openSection(t.dataset.key); });
+  });
+  document.getElementById("backBtn").addEventListener("click", function(){
+    panel.classList.remove("on");
+    history.replaceState(null, "", " ");
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+  if (location.hash.length > 1) openSection(location.hash.slice(1));
+
+  // 搜尋：過濾卡片 + Enter 開第一個
+  var q = document.getElementById("q");
+  function filter(){
+    var v = q.value.trim().toLowerCase();
+    document.querySelectorAll(".tile").forEach(function(t){
+      var hay = (t.dataset.search + " " + t.textContent).toLowerCase();
+      t.style.display = (!v || hay.indexOf(v) > -1) ? "" : "none";
+    });
+  }
+  q.addEventListener("input", filter);
+  q.addEventListener("keydown", function(e){
+    if (e.key === "Enter"){
+      var first = Array.prototype.find.call(document.querySelectorAll(".tile"), function(t){ return t.style.display !== "none"; });
+      if (first) openSection(first.dataset.key);
+    }
+  });
+  document.addEventListener("keydown", function(e){
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){ e.preventDefault(); q.focus(); q.select(); }
+  });
+</script>
+</body>
+</html>
