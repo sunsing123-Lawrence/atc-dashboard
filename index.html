@@ -333,7 +333,7 @@
     options: {root:"optRoot", url:"data/options.json", data:null, kw:"", cat:"全部", opt:true}
   };
 
-  function ccyOf(x){ return x.ccy === "HKD" ? "HK$" : "US$"; }
+  function ccyOf(x){ return x.ccy === "HKD" ? "HK$" : (x.ccy === "CNY" ? "RMB " : "US$"); }
   function fmtNum(n){ return (n === null || n === undefined) ? "—" : Number(n).toLocaleString("en-US"); }
 
   function renderTable(key){
