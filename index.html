@@ -333,6 +333,7 @@
     options: {root:"optRoot", url:"data/options.json", data:null, kw:"", cat:"全部", opt:true}
   };
 
+  function ccyOf(x){ return x.ccy === "HKD" ? "HK$" : "US$"; }
   function fmtNum(n){ return (n === null || n === undefined) ? "—" : Number(n).toLocaleString("en-US"); }
 
   function renderTable(key){
@@ -358,8 +359,8 @@
       return "<tr>"
         + '<td class="name"><b>'+(x.name_zh || x.name_en)+"</b>"
         + (x.name_en ? '<br><span style="color:var(--ink-3);font-size:11px">'+x.name_en+"</span>" : "")+"</td>"
-        + '<td class="num">'+fmtNum(x.im)+"</td>"
-        + '<td class="num">'+fmtNum(x.mm)+"</td>"
+        + '<td class="num">'+ccyOf(x)+fmtNum(x.im)+"</td>"
+        + '<td class="num">'+ccyOf(x)+fmtNum(x.mm)+"</td>"
         + "<td><b>"+(x.exchange || "—")+"</b></td>"
         + "<td>"+(x.sp || "—")+"</td>"
         + "<td>"+(x.size || "—")+"</td>"
@@ -369,7 +370,7 @@
     }).join("");
     var span = 7;
     root.innerHTML =
-      '<p class="fx-meta">共 <b>'+items.length+'</b> 個產品｜按金貨幣：美元｜來源：'+meta.source
+      '<p class="fx-meta">共 <b>'+items.length+'</b> 個產品｜按金：US$（美國）／HK$（香港）｜來源：'+meta.source
       + '（生效日 '+meta.effective+'，抽取 '+meta.extracted+' HKT）<br>'+(meta.note || "")+"</p>"
       + '<div class="fx-bar"><input id="q_'+key+'" placeholder="'+(st.opt ? "搜尋期權（例：OGC、黃金期權）" : "搜尋期貨（例：GC、黃金、CL）")+'" value="'+st.kw.replace(/"/g,"&quot;")+'">'+chips+"</div>"
       + '<div class="fx-wrap"><table class="fx"><thead><tr>'+head+"</tr></thead><tbody>"
