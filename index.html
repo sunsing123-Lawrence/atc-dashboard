@@ -214,14 +214,14 @@
       <span class="badge">已上線</span>
       <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/><circle cx="8" cy="7" r="1.4"/><circle cx="14" cy="12" r="1.4"/><circle cx="10" cy="17" r="1.4"/></svg></span>
       <h3>期貨</h3>
-      <p>英皇期貨 37 隻合約、按金</p>
+      <p>期貨合約、按金（美／港）</p>
     </button>
 
     <button class="tile" data-key="options" data-search="期權 option options 按金 行使 合約 OGC OSI">
       <span class="badge">已上線</span>
       <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 18V9"/><path d="M4 18h16"/><path d="M8 15l4-6 4 4 4-7"/><circle cx="8" cy="15" r="1.2"/><circle cx="20" cy="6" r="1.2"/></svg></span>
       <h3>期權</h3>
-      <p>英皇 10 隻期權合約</p>
+      <p>期權合約、按金</p>
     </button>
 
     <button class="tile" data-key="metals" data-search="金銀 黃金 白銀 金價 銀價 金銀比 ETF">
@@ -278,8 +278,8 @@
   // 分類內容（暫時全部留空，等你話我知）
   var SECTIONS = {
     stocks:  {title:"股票",  sub:"英皇證券：佣金、可交易市場、交易平台", body:'<div id="stkRoot">載入中…</div>'},
-    futures: {title:"期貨",  sub:"英皇期貨 37 隻：交易所、合約單位、按金", body:'<div id="fxRoot">載入中…</div>'},
-    options: {title:"期權",  sub:"英皇期貨 US Options：交易所、合約單位、按金", body:'<div id="optRoot">載入中…</div>'},
+    futures: {title:"期貨",  sub:"交易所、合約單位、按金", body:'<div id="fxRoot">載入中…</div>'},
+    options: {title:"期權",  sub:"交易所、合約單位、按金", body:'<div id="optRoot">載入中…</div>'},
     metals:  {title:"金銀",  sub:"金價、銀價、金銀比、相關 ETF", body:null},
     fx:      {title:"外匯",  sub:"主要貨幣對、央行利率、下次議息", body:null},
     other:   {title:"其它",  sub:"報告歸檔、工具箱、課堂筆記", body:null}
@@ -345,6 +345,13 @@
                   hay:(x.sp+" "+(x.alias||"")+" "+(x.name_zh||"")+" "+(x.name_en||"")+" "+x.cat+" "+x.exchange).toLowerCase()});
       });
     });
+    // 用實際數量校正卡片文字
+    var nf = (TABLES.futures.data && TABLES.futures.data.items || []).length;
+    var no = (TABLES.options.data && TABLES.options.data.items || []).length;
+    var tf = document.querySelector('.tile[data-key="futures"] p');
+    var to = document.querySelector('.tile[data-key="options"] p');
+    if (tf && nf) tf.textContent = '期貨 ' + nf + ' 隻（美／港）、按金';
+    if (to && no) to.textContent = '期權 ' + no + ' 隻、按金';
     IDX.push({sec:"stocks", title:"英皇交易寶", sub:"Emperor TradeGo", tag:"股票 · 平台", kw:"", hay:"交易寶 emperor tradego app"});
     IDX.push({sec:"stocks", title:"佣金收費", sub:"港股 0.15%／美股 0.15%", tag:"股票 · 收費", kw:"", hay:"佣金 收費 commission"});
   }
@@ -454,8 +461,12 @@
         + "</tr>";
     }).join("");
     var span = 7;
+    var _sub = document.getElementById("pSub");
+    if (_sub && CURRENT === key){
+      _sub.textContent = (key === "futures" ? "期貨 " : "期權 ") + items.length + " 隻：交易所、合約單位、按金";
+    }
     root.innerHTML =
-      '<p class="fx-meta">共 <b>'+items.length+'</b> 個產品｜按金：US$（美國）／HK$（香港）｜來源：'+meta.source
+      '<p class="fx-meta">共 <b>'+items.length+'</b> 個產品｜按金：US$／HK$／RMB｜來源：'+meta.source
       + '（生效日 '+meta.effective+'，抽取 '+meta.extracted+' HKT）<br>'+(meta.note || "")+"</p>"
       + '<div class="fx-bar"><input id="q_'+key+'" placeholder="'+(st.opt ? "搜尋期權（例：OGC、黃金期權）" : "搜尋期貨（例：GC、黃金、CL）")+'" value="'+st.kw.replace(/"/g,"&quot;")+'">'+chips+"</div>"
       + '<div class="fx-wrap"><table class="fx"><thead><tr>'+head+"</tr></thead><tbody>"
