@@ -122,6 +122,31 @@
 
   footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink-3);font-size:11.5px;line-height:1.8}
   .updated{font-size:11.5px;color:var(--ink-3);margin-top:8px}
+
+  /* 期貨資料表 */
+  .fx-meta{font-size:11.5px;color:var(--ink-3);margin:0 0 12px;line-height:1.7}
+  .fx-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  .fx-bar input{
+    flex:1 1 220px;min-width:180px;border:1px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:10px;padding:8px 11px;font-size:13.5px;font-family:inherit;outline:none;
+  }
+  .fx-bar input:focus{border-color:var(--navy)}
+  .chip{
+    border:1px solid var(--line);background:var(--card);color:var(--ink-2);border-radius:999px;
+    padding:5px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;
+  }
+  .chip.on{background:var(--navy-soft);border-color:var(--navy);color:var(--navy);font-weight:700}
+  .fx-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
+  table.fx{width:100%;min-width:860px;border-collapse:collapse;font-size:12.5px;background:var(--card)}
+  table.fx th,table.fx td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+  table.fx th{
+    position:sticky;top:0;background:var(--navy-soft);color:var(--navy);font-weight:700;font-size:11.5px;
+    letter-spacing:.2px;z-index:1;
+  }
+  table.fx td.num{text-align:right;font-variant-numeric:tabular-nums}
+  table.fx tr:hover td{background:rgba(31,58,104,.04)}
+  table.fx td.name{white-space:normal;min-width:150px}
+  .up{color:#c62828}.down{color:#2e7d4f}
 </style>
 </head>
 <body>
@@ -160,7 +185,7 @@
       <span class="badge">規劃中</span>
       <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/><circle cx="8" cy="7" r="1.4"/><circle cx="14" cy="12" r="1.4"/><circle cx="10" cy="17" r="1.4"/></svg></span>
       <h3>期貨</h3>
-      <p>LME／CME／SGX 合約規格</p>
+      <p>英皇期貨 37 隻合約、按金</p>
     </button>
 
     <button class="tile" data-key="metals" data-search="金銀 黃金 白銀 金價 銀價 金銀比 ETF">
@@ -217,7 +242,7 @@
   // 分類內容（暫時全部留空，等你話我知）
   var SECTIONS = {
     stocks:  {title:"股票",  sub:"港股／美股自選、持倉、公告與回購", body:null},
-    futures: {title:"期貨",  sub:"LME／CME／SGX 合約規格、交易時段、保證金", body:null},
+    futures: {title:"期貨",  sub:"英皇期貨 US Commodities 合約規格、按金、合約月份", body:'<div id="fxRoot">載入中…</div>'},
     metals:  {title:"金銀",  sub:"金價、銀價、金銀比、相關 ETF", body:null},
     fx:      {title:"外匯",  sub:"主要貨幣對、央行利率、下次議息", body:null},
     other:   {title:"其它",  sub:"報告歸檔、工具箱、課堂筆記", body:null}
@@ -239,6 +264,7 @@
       ? s.body
       : '<strong>暫時未有資料</strong>版面已預留，等你話我知要放咩內容。';
     panel.classList.add("on");
+    if (key === "futures") loadFutures();
     panel.scrollIntoView({behavior:"smooth", block:"start"});
     history.replaceState(null, "", "#"+key);
   }
@@ -273,6 +299,70 @@
   document.addEventListener("keydown", function(e){
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){ e.preventDefault(); q.focus(); q.select(); }
   });
+
+  // ---------- 期貨資料（data/futures.json） ----------
+  var FX = {items: [], meta: null, cat: "全部", kw: "", loaded: false};
+
+  function fmt(n){ return (n === null || n === undefined) ? "—" : Number(n).toLocaleString("en-US"); }
+
+  function renderFutures(){
+    var root = document.getElementById("fxRoot");
+    if (!root) return;
+    if (!FX.loaded){ root.innerHTML = "載入中…"; return; }
+    var cats = ["全部"].concat(Array.from(new Set(FX.items.map(function(x){ return x.cat; }))));
+    var kw = FX.kw.trim().toLowerCase();
+    var rows = FX.items.filter(function(x){
+      if (FX.cat !== "全部" && x.cat !== FX.cat) return false;
+      if (!kw) return true;
+      return [x.name_en, x.name_zh, x.code, x.sp, x.size, x.months_zh, x.cat].join(" ").toLowerCase().indexOf(kw) > -1;
+    });
+    var chips = cats.map(function(c){
+      return '<button class="chip'+(c === FX.cat ? " on" : "")+'" data-cat="'+c+'">'+c+'</button>';
+    }).join("");
+    var body = rows.map(function(x){
+      var chg = (x.im_chg === null || x.im_chg === undefined) ? "—"
+        : (x.im_chg > 0 ? '<span class="up">+'+fmt(x.im_chg)+'</span>' : '<span class="down">'+fmt(x.im_chg)+'</span>');
+      return "<tr>"
+        + "<td><b>"+x.sp+"</b></td>"
+        + '<td class="name">'+(x.name_zh || x.name_en)+(x.name_en ? '<br><span style="color:var(--ink-3);font-size:11px">'+x.name_en+"</span>" : "")+"</td>"
+        + "<td>"+x.cat+"</td>"
+        + "<td>"+(x.size || "—")+"</td>"
+        + "<td>"+(x.tick || "—")+"</td>"
+        + '<td class="num">'+fmt(x.im)+"</td>"
+        + '<td class="num">'+fmt(x.mm)+"</td>"
+        + '<td class="num">'+chg+"</td>"
+        + "<td>"+((x.months_zh || x.months_en) || "—")+"</td>"
+        + "</tr>";
+    }).join("");
+    var m = FX.meta || {};
+    root.innerHTML =
+      '<p class="fx-meta">共 <b>'+FX.items.length+'</b> 個產品｜按金貨幣：美元｜來源：'+m.source
+      + '（生效日 '+m.effective+'，抽取 '+m.extracted+' HKT）<br>'
+      + '按金為美元，會隨交易所調整；「按金變動」負數＝下調。交易時間見原檔 PDF（源檔多為合併儲存格，未逐項列出）。</p>'
+      + '<div class="fx-bar"><input id="fxq" placeholder="搜尋代號或名稱（例：GC、黃金、NQ）" value="'+FX.kw.replace(/"/g,"&quot;")+'">'+chips+"</div>"
+      + '<div class="fx-wrap"><table class="fx"><thead><tr>'
+      + "<th>代號</th><th>商品</th><th>類別</th><th>合約單位</th><th>最低波幅</th>"
+      + '<th style="text-align:right">初始按金</th><th style="text-align:right">維持按金</th>'
+      + '<th style="text-align:right">按金變動</th><th>合約月份</th>'
+      + "</tr></thead><tbody>"+(body || '<tr><td colspan="9" style="text-align:center;color:var(--ink-3)">冇符合嘅產品</td></tr>')+"</tbody></table></div>";
+
+    var inp = document.getElementById("fxq");
+    inp.addEventListener("input", function(){ FX.kw = inp.value; renderFutures(); inp.focus(); });
+    root.querySelectorAll(".chip").forEach(function(b){
+      b.addEventListener("click", function(){ FX.cat = b.dataset.cat; renderFutures(); });
+    });
+  }
+
+  function loadFutures(){
+    if (FX.loaded) { renderFutures(); return; }
+    fetch("data/futures.json", {cache: "no-store"})
+      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(j){ FX.items = j.items || []; FX.meta = j.meta || {}; FX.loaded = true; renderFutures(); })
+      .catch(function(e){
+        var root = document.getElementById("fxRoot");
+        if (root) root.innerHTML = '<div class="empty"><strong>資料載入失敗</strong>（'+e.message+'）</div>';
+      });
+  }
 </script>
 </body>
 </html>
