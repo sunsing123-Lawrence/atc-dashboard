@@ -1,0 +1,38 @@
+{
+ "meta": {
+  "source": "Google Drive／AI LC／工作平台／股票／資料（Google Doc）",
+  "updated": "2026-12-03 14:48",
+  "extracted": "2026-12-03 14:50",
+  "note": "佣金為網上交易收費；實際收費以英皇證券最新公布為準"
+ },
+ "commission": [
+  {
+   "market": "港股",
+   "rate": "0.15%",
+   "min": "HK$15"
+  },
+  {
+   "market": "美股",
+   "rate": "0.15%",
+   "min": "US$8"
+  }
+ ],
+ "markets": [
+  "港股",
+  "美股",
+  "A股",
+  "韓股",
+  "日股",
+  "新加坡股"
+ ],
+ "platforms": [
+  {
+   "name": "英皇交易寶（Android）",
+   "url": "https://play.google.com/store/apps/details?id=com.tsci.ecg&pli=1"
+  },
+  {
+   "name": "英皇交易寶（iPhone）",
+   "url": "https://apps.apple.com/hk/app/%E8%8B%B1%E7%9A%87%E4%BA%A4%E6%98%93%E5%AF%B6/id1259810863?l=en-GB"
+  }
+ ]
+}
