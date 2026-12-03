@@ -265,7 +265,7 @@
   // 分類內容（暫時全部留空，等你話我知）
   var SECTIONS = {
     stocks:  {title:"股票",  sub:"英皇證券：佣金、可交易市場、交易平台", body:'<div id="stkRoot">載入中…</div>'},
-    futures: {title:"期貨",  sub:"英皇期貨 US Commodities 合約規格、按金、合約月份", body:'<div id="fxRoot">載入中…</div>'},
+    futures: {title:"期貨",  sub:"英皇期貨 37 隻：交易所、合約單位、按金", body:'<div id="fxRoot">載入中…</div>'},
     options: {title:"期權",  sub:"英皇期貨 US Options：交易所、合約單位、按金", body:'<div id="optRoot">載入中…</div>'},
     metals:  {title:"金銀",  sub:"金價、銀價、金銀比、相關 ETF", body:null},
     fx:      {title:"外匯",  sub:"主要貨幣對、央行利率、下次議息", body:null},
@@ -371,7 +371,7 @@
     root.innerHTML =
       '<p class="fx-meta">共 <b>'+items.length+'</b> 個產品｜按金貨幣：美元｜來源：'+meta.source
       + '（生效日 '+meta.effective+'，抽取 '+meta.extracted+' HKT）<br>'+(meta.note || "")+"</p>"
-      + '<div class="fx-bar"><input id="q_'+key+'" placeholder="搜尋產品名稱或平台代號（例：GC、黃金、OGC）" value="'+st.kw.replace(/"/g,"&quot;")+'">'+chips+"</div>"
+      + '<div class="fx-bar"><input id="q_'+key+'" placeholder="'+(st.opt ? "搜尋期權（例：OGC、黃金期權）" : "搜尋期貨（例：GC、黃金、CL）")+'" value="'+st.kw.replace(/"/g,"&quot;")+'">'+chips+"</div>"
       + '<div class="fx-wrap"><table class="fx"><thead><tr>'+head+"</tr></thead><tbody>"
       + (body || '<tr><td colspan="'+span+'" style="text-align:center;color:var(--ink-3)">冇符合嘅產品</td></tr>')
       + "</tbody></table></div>";
