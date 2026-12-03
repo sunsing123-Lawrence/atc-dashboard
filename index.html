@@ -468,14 +468,14 @@
     root.innerHTML =
       '<p class="fx-meta">共 <b>'+items.length+'</b> 個產品｜按金：US$／HK$／RMB｜來源：'+meta.source
       + '（生效日 '+meta.effective+'，抽取 '+meta.extracted+' HKT）<br>'+(meta.note || "")+"</p>"
-      + '<div class="fx-bar"><input id="q_'+key+'" placeholder="'+(st.opt ? "搜尋期權（例：OGC、黃金期權）" : "搜尋期貨（例：GC、黃金、CL）")+'" value="'+st.kw.replace(/"/g,"&quot;")+'">'+chips+"</div>"
+      + '<div class="fx-bar">'+chips + (st.kw ? ' <button class="chip on" id="clr_'+key+'">✕ 清除「'+st.kw+'」</button>' : "") + "</div>"
       + '<div class="fx-wrap"><table class="fx"><thead><tr>'+head+"</tr></thead><tbody>"
       + (body || '<tr><td colspan="'+span+'" style="text-align:center;color:var(--ink-3)">冇符合嘅產品</td></tr>')
       + "</tbody></table></div>";
 
-    var inp = document.getElementById("q_"+key);
-    inp.addEventListener("input", function(){ st.kw = inp.value; renderTable(key); inp.focus(); });
-    root.querySelectorAll(".chip").forEach(function(b){
+    var clr = document.getElementById("clr_"+key);
+    if (clr) clr.addEventListener("click", function(){ st.kw = ""; renderTable(key); });
+    root.querySelectorAll(".chip[data-cat]").forEach(function(b){
       b.addEventListener("click", function(){ st.cat = b.dataset.cat; renderTable(key); });
     });
   }
