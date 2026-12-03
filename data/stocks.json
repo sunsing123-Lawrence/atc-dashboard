@@ -1,9 +1,9 @@
 {
  "meta": {
   "source": "Google Drive／AI LC／工作平台／股票／資料（Google Doc）",
-  "updated": "2026-12-03 15:16",
-  "extracted": "2026-12-03 15:21",
-  "note": "佣金為網上交易收費，實際以英皇證券公布為準。App 需用香港區 App Store／Google Play 帳戶；eGOi 已於 2026-06-30 停用，替代為 Emperor TradeGo（英皇交易寶）。iPhone 連結源檔已移除，待你補回。"
+  "updated": "2026-12-03 15:51",
+  "extracted": "2026-12-03 20:59",
+  "note": "佣金為網上交易收費，實際以英皇證券公布為準。App 需用香港區 App Store／Google Play 帳戶；eGOi 已於 2026-06-30 停用，替代為 Emperor TradeGo（英皇交易寶）。"
  },
  "commission": [
   {
@@ -29,6 +29,10 @@
   {
    "name": "英皇交易寶 Emperor TradeGo（Android）",
    "url": "https://play.google.com/store/apps/details?id=com.tsci.ecg"
+  },
+  {
+   "name": "英皇交易寶 Emperor TradeGo（iPhone）",
+   "url": "https://apps.apple.com/hk/app/id1259810863"
   }
  ]
 }
