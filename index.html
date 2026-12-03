@@ -123,6 +123,17 @@
   footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink-3);font-size:11.5px;line-height:1.8}
   .updated{font-size:11.5px;color:var(--ink-3);margin-top:8px}
 
+  /* 全局搜尋結果 */
+  .hits{display:none}
+  .hits.on{display:block;margin:-8px 0 18px;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+  .hit{display:flex;gap:10px;align-items:center;padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--line);font-size:13.5px}
+  .hit:last-child{border-bottom:none}
+  .hit:hover{background:var(--navy-soft)}
+  .hit b{font-weight:700}
+  .hit .meta{color:var(--ink-3);font-size:11.5px;margin-left:auto;text-align:right}
+  .hit .tag{font-size:11px;color:var(--navy);background:var(--navy-soft);border-radius:999px;padding:2px 8px;white-space:nowrap}
+
   /* 期貨資料表 */
   .fx-meta{font-size:11.5px;color:var(--ink-3);margin:0 0 12px;line-height:1.7}
   .fx-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
@@ -183,11 +194,13 @@
 
   <div class="search">
     <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    <input id="q" type="search" placeholder="搜尋代號、名稱或關鍵字…（例如 700、黃金、EURUSD）" autocomplete="off">
+    <input id="q" type="search" placeholder="搜尋代號、名稱或關鍵字…（例如 GC、黃金、HHI、EURUSD）" autocomplete="off">
     <kbd>Ctrl K</kbd>
   </div>
 
-  <div class="section-label">五個分類</div>
+  <div id="hits" class="hits"></div>
+
+  <div class="section-label">六個分類</div>
   <div class="tiles" id="tiles">
 
     <button class="tile" data-key="stocks" data-search="股票 港股 美股 持倉 恒指 自選">
@@ -307,25 +320,87 @@
 
   if (location.hash.length > 1) openSection(location.hash.slice(1));
 
-  // 搜尋：過濾卡片 + Enter 開第一個
+  // ---------- 全局搜尋（分類卡 + 產品） ----------
   var q = document.getElementById("q");
+  var hitsEl = document.getElementById("hits");
+  var IDX = [];
+
+  function buildIndex(){
+    IDX = [];
+    ["futures","options"].forEach(function(k){
+      var st = TABLES[k]; if (!st || !st.data) return;
+      (st.data.items || []).forEach(function(x){
+        IDX.push({sec:k, title:x.name_zh, sub:x.name_en,
+                  tag:(k==="futures" ? "期貨" : "期權") + " · " + x.cat, kw:x.sp,
+                  hay:(x.sp+" "+(x.alias||"")+" "+(x.name_zh||"")+" "+(x.name_en||"")+" "+x.cat+" "+x.exchange).toLowerCase()});
+      });
+    });
+    IDX.push({sec:"stocks", title:"英皇交易寶", sub:"Emperor TradeGo", tag:"股票 · 平台", kw:"", hay:"交易寶 emperor tradego app"});
+    IDX.push({sec:"stocks", title:"佣金收費", sub:"港股 0.15%／美股 0.15%", tag:"股票 · 收費", kw:"", hay:"佣金 收費 commission"});
+  }
+
+  function preloadIndex(){
+    var need = ["futures","options"].filter(function(k){ return !TABLES[k].data; });
+    if (!need.length){ buildIndex(); return; }
+    Promise.all(need.map(function(k){
+      return fetch(TABLES[k].url, {cache:"no-store"}).then(function(r){ return r.json(); })
+        .then(function(j){ TABLES[k].data = j; });
+    })).then(buildIndex).catch(buildIndex);
+  }
+
+  function norm(s){ return (s || "").replace(/恆/g, "恒").replace(/滙/g, "匯").toLowerCase(); }
+
+  function renderHits(v){
+    if (!hitsEl) return;
+    if (!v){ hitsEl.className = "hits"; hitsEl.innerHTML = ""; return; }
+    var vv = norm(v);
+    var h = IDX.filter(function(x){ return x.hay.indexOf(vv) > -1; }).slice(0, 8);
+    if (!h.length){ hitsEl.className = "hits"; hitsEl.innerHTML = ""; return; }
+    hitsEl.innerHTML = h.map(function(x){
+      return '<div class="hit"><span class="tag">'+x.tag+'</span><b>'+x.title+'</b>'
+        + '<span style="color:var(--ink-3);font-size:11.5px">'+(x.sub || "")+'</span>'
+        + '<span class="meta">'+(x.kw || "")+'</span></div>';
+    }).join("");
+    hitsEl.className = "hits on";
+    Array.prototype.forEach.call(hitsEl.querySelectorAll(".hit"), function(el, i){
+      el.addEventListener("click", function(){ goHit(h[i]); });
+    });
+  }
+
+  function goHit(x){
+    openSection(x.sec);
+    if (TABLES[x.sec] && x.kw){
+      TABLES[x.sec].cat = "全部";
+      TABLES[x.sec].kw = x.kw;
+      renderTable(x.sec);
+    }
+    q.value = ""; renderHits("");
+    setTimeout(function(){
+      var pnl = document.getElementById("panel");
+      if (pnl) pnl.scrollIntoView({behavior:"smooth", block:"start"});
+    }, 350);
+  }
+
   function filter(){
     var v = q.value.trim().toLowerCase();
     document.querySelectorAll(".tile").forEach(function(t){
       var hay = (t.dataset.search + " " + t.textContent).toLowerCase();
       t.style.display = (!v || hay.indexOf(v) > -1) ? "" : "none";
     });
+    renderHits(v);
   }
+
   q.addEventListener("input", filter);
   q.addEventListener("keydown", function(e){
     if (e.key === "Enter"){
+      var v = q.value.trim().toLowerCase();
+      var firstHit = IDX.filter(function(x){ return x.hay.indexOf(norm(v)) > -1; })[0];
+      if (firstHit){ goHit(firstHit); return; }
       var first = Array.prototype.find.call(document.querySelectorAll(".tile"), function(t){ return t.style.display !== "none"; });
       if (first) openSection(first.dataset.key);
     }
   });
-  document.addEventListener("keydown", function(e){
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){ e.preventDefault(); q.focus(); q.select(); }
-  });
+  setTimeout(preloadIndex, 0);
 
   // ---------- 期貨／期權共用表格 ----------
   var TABLES = {
