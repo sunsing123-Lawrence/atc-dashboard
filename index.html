@@ -282,7 +282,7 @@
     options: {title:"期權",  sub:"交易所、合約單位、按金", body:'<div id="optRoot">載入中…</div>'},
     metals:  {title:"金銀",  sub:"金價、銀價、金銀比、相關 ETF", body:null},
     fx:      {title:"外匯",  sub:"主要貨幣對、央行利率、下次議息", body:null},
-    other:   {title:"其它",  sub:"報告歸檔、工具箱、課堂筆記", body:null}
+    other:   {title:"其它",  sub:"文件、官網連結", body:'<div id="othRoot">載入中…</div>'}
   };
 
   var CURRENT = null;
@@ -306,6 +306,7 @@
     if (key === "futures") loadFutures();
     if (key === "stocks") loadStocks();
     if (key === "options") loadOptions();
+    if (key === "other") loadOthers();
     panel.scrollIntoView({behavior:"smooth", block:"start"});
     history.replaceState(null, "", "#"+key);
   }
@@ -547,6 +548,47 @@
       .then(function(j){ STK.data = j; renderStocks(); })
       .catch(function(e){
         var root = document.getElementById("stkRoot");
+        if (root) root.innerHTML = '<div class="empty"><strong>資料載入失敗</strong>（'+e.message+'）</div>';
+      });
+  }
+
+  // ---------- 其它（data/others.json） ----------
+  var OTH = {data: null};
+
+  function fmtKB(n){ return n ? (n/1024 >= 1024 ? (n/1048576).toFixed(1)+" MB" : Math.round(n/1024)+" KB") : ""; }
+
+  function renderOthers(){
+    var root = document.getElementById("othRoot");
+    if (!root || !OTH.data) return;
+    var d = OTH.data, m = d.meta || {};
+    var files = (d.files || []).map(function(f){
+      return '<div class="plat"><div class="nm">'+f.name
+        + '<div style="font-size:11.5px;color:var(--ink-3);font-weight:400;margin-top:3px">PDF · '+fmtKB(f.size)+' · 上載 '+f.date+'（原檔未修改）</div></div>'
+        + '<a href="'+f.url+'" target="_blank" rel="noopener">開啟 PDF</a>'
+        + '<a href="'+f.drive+'" target="_blank" rel="noopener">Drive 原檔</a>'
+        + '<button class="copy" data-url="'+f.url.replace(/"/g,"&quot;")+'">複製連結</button></div>';
+    }).join("");
+    var links = (d.links || []).map(function(l){
+      return '<div class="plat"><div class="nm">'+l.name
+        + '<div style="font-size:11.5px;color:var(--ink-3);font-weight:400;margin-top:3px;word-break:break-all">'+l.url+'</div></div>'
+        + '<a href="'+l.url+'" target="_blank" rel="noopener">開啟</a>'
+        + '<button class="copy" data-url="'+l.url.replace(/"/g,"&quot;")+'">複製連結</button></div>';
+    }).join("");
+    root.innerHTML = '<p class="fx-meta">來源：'+m.source+'｜資料更新 '+m.updated+'｜抽取 '+m.extracted+' HKT<br>'+m.note+'</p>'
+      + '<div class="lab" style="font-size:12px;color:var(--ink-3);margin-bottom:8px">文件</div>' + files
+      + '<div class="lab" style="font-size:12px;color:var(--ink-3);margin:16px 0 8px">連結</div>' + links;
+    root.querySelectorAll(".copy").forEach(function(b){
+      b.addEventListener("click", function(){ copyText(b.dataset.url, b); });
+    });
+  }
+
+  function loadOthers(){
+    if (OTH.data) { renderOthers(); return; }
+    fetch("data/others.json", {cache:"no-store"})
+      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(j){ OTH.data = j; renderOthers(); })
+      .catch(function(e){
+        var root = document.getElementById("othRoot");
         if (root) root.innerHTML = '<div class="empty"><strong>資料載入失敗</strong>（'+e.message+'）</div>';
       });
   }
