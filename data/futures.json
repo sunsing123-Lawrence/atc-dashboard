@@ -2,9 +2,9 @@
  "meta": {
   "source": "US：Google Drive／AI LC／工作平台／期貨／us_trading_factsheet.pdf；HK：英皇香港期貨保證金表（DEC 2026）＋ HKEX 合約細則",
   "effective": "2026-10-23",
-  "extracted": "2026-12-03 17:07",
-  "count": 39,
-  "note": "US 按金為美元；香港期貨按金為港元。分類按原檔段落（香港期貨新增）。"
+  "extracted": "2026-12-03 20:36",
+  "count": 44,
+  "note": "US 按金為美元；香港期貨按金為港元（USD/CNH 為人民幣）。香港期貨：按金取自英皇香港期貨保證金表 DEC 2026，合約乘數／波幅取自 HKEX 合約細則。"
  },
  "items": [
   {
@@ -512,6 +512,71 @@
    "tick": "1 點 = HK$10",
    "im": 17988,
    "mm": 14990,
+   "ccy": "HKD"
+  },
+  {
+   "name_zh": "H股指數期貨",
+   "name_en": "H-shares Index Futures",
+   "cat": "香港期貨",
+   "exchange": "HKFE",
+   "sp": "HHI",
+   "code": "HHI",
+   "size": "HK$50 × 每個指數點",
+   "tick": "1 點 = HK$50",
+   "im": 34800,
+   "mm": 29000,
+   "ccy": "HKD"
+  },
+  {
+   "name_zh": "小型H股指數期貨",
+   "name_en": "Mini H-shares Index Futures",
+   "cat": "香港期貨",
+   "exchange": "HKFE",
+   "sp": "MCH",
+   "code": "MCH",
+   "size": "HK$10 × 每個指數點",
+   "tick": "1 點 = HK$10",
+   "im": 6960,
+   "mm": 5800,
+   "ccy": "HKD"
+  },
+  {
+   "name_zh": "美元兌人民幣(香港)期貨",
+   "name_en": "USD/CNH Futures",
+   "cat": "香港期貨",
+   "exchange": "HKFE",
+   "sp": "CUS",
+   "code": "CUS",
+   "size": "US$100,000",
+   "tick": "RMB 0.0001 = RMB 10",
+   "im": 11184,
+   "mm": 9320,
+   "ccy": "CNY"
+  },
+  {
+   "name_zh": "中華交易服務中國120指數期貨",
+   "name_en": "CES China 120 Index Futures",
+   "cat": "香港期貨",
+   "exchange": "HKFE",
+   "sp": "CHH",
+   "code": "CHH",
+   "size": "HK$50 × 每個指數點",
+   "tick": "0.5 點 = HK$25",
+   "im": 18132,
+   "mm": 15110,
+   "ccy": "HKD"
+  },
+  {
+   "name_zh": "恒生科技指數期貨",
+   "name_en": "Hang Seng TECH Index Futures",
+   "cat": "香港期貨",
+   "exchange": "HKFE",
+   "sp": "HTI",
+   "code": "HTI",
+   "size": "HK$50 × 每個指數點",
+   "tick": "1 點 = HK$50",
+   "im": 22740,
+   "mm": 18950,
    "ccy": "HKD"
   }
  ]
