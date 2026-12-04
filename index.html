@@ -302,7 +302,8 @@
       ? s.body
       : '<strong>暫時未有資料</strong>版面已預留，等你話我知要放咩內容。';
     pBody.classList.toggle("empty", !s.body);
-    CURRENT = key;    panel.classList.add("on");
+    CURRENT = key;
+    panel.classList.add("on");
     if (key === "futures") loadFutures();
     if (key === "stocks") loadStocks();
     if (key === "options") loadOptions();
@@ -557,6 +558,27 @@
 
   function fmtKB(n){ return n ? (n/1024 >= 1024 ? (n/1048576).toFixed(1)+" MB" : Math.round(n/1024)+" KB") : ""; }
 
+  function absUrl(u){ return u.indexOf("http") === 0 ? u : (location.origin + "/" + u.replace(/^\//, "")); }
+
+  function waLink(f){
+    var txt = f.name + String.fromCharCode(10) + absUrl(f.url);
+    return "https://wa.me/?text=" + encodeURIComponent(txt);
+  }
+
+  function shareFile(url, name){
+    var link = "https://wa.me/?text=" + encodeURIComponent(name + String.fromCharCode(10) + absUrl(url));
+    if (!navigator.canShare){
+      window.open(link, "_blank"); return;
+    }
+    fetch(url).then(function(r){ return r.blob(); }).then(function(blob){
+      var file = new File([blob], name, {type: "application/pdf"});
+      if (navigator.canShare({files: [file]})){
+        return navigator.share({files: [file], title: name}).catch(function(){ window.open(link, "_blank"); });
+      }
+      window.open(link, "_blank");
+    }).catch(function(){ window.open(link, "_blank"); });
+  }
+
   function renderOthers(){
     var root = document.getElementById("othRoot");
     if (!root || !OTH.data) return;
@@ -565,6 +587,8 @@
       return '<div class="plat"><div class="nm">'+f.name
         + '<div style="font-size:11.5px;color:var(--ink-3);font-weight:400;margin-top:3px">PDF · '+fmtKB(f.size)+' · 上載 '+f.date+'（原檔未修改）</div></div>'
         + '<a href="'+f.url+'" target="_blank" rel="noopener">開啟 PDF</a>'
+        + '<a href="'+waLink(f)+'" target="_blank" rel="noopener" style="color:#1f8a4c">WhatsApp 分享</a>'
+        + '<button class="copy" data-file="'+f.url.replace(/"/g,"&quot;")+'" data-name="'+f.name.replace(/"/g,"&quot;")+'">分享檔案</button>'
         + '<a href="'+f.drive+'" target="_blank" rel="noopener">Drive 原檔</a>'
         + '<button class="copy" data-url="'+f.url.replace(/"/g,"&quot;")+'">複製連結</button></div>';
     }).join("");
@@ -578,7 +602,10 @@
       + '<div class="lab" style="font-size:12px;color:var(--ink-3);margin-bottom:8px">文件</div>' + files
       + '<div class="lab" style="font-size:12px;color:var(--ink-3);margin:16px 0 8px">連結</div>' + links;
     root.querySelectorAll(".copy").forEach(function(b){
-      b.addEventListener("click", function(){ copyText(b.dataset.url, b); });
+      b.addEventListener("click", function(){
+        if (b.dataset.file) shareFile(b.dataset.file, b.dataset.name);
+        else copyText(b.dataset.url, b);
+      });
     });
   }
 
