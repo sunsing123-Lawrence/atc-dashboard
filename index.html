@@ -566,8 +566,7 @@
       return '<div class="plat"><div class="nm">'+f.name
         + '<div style="font-size:11.5px;color:var(--ink-3);font-weight:400;margin-top:3px">PDF · '+fmtKB(f.size)+' · 上載 '+f.date+'（原檔未修改）</div></div>'
         + '<a href="'+f.url+'" target="_blank" rel="noopener">開啟 PDF</a>'
-        + '<a href="'+f.drive+'" target="_blank" rel="noopener">Drive 原檔</a>'
-        + '<button class="copy" data-url="'+f.url.replace(/"/g,"&quot;")+'">複製連結</button></div>';
+        + '</div>';
     }).join("");
     var links = (d.links || []).map(function(l){
       return '<div class="plat"><div class="nm">'+l.name
