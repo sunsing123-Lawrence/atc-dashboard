@@ -602,7 +602,7 @@
       var tb = prods.map(function(x){
         var trim = function(v){ var t = Number(v).toFixed(5).replace(/0+$/, "").replace(/\.$/, ""); return t === "" ? "0" : t; };
         var tick = (x.tick_size === null || x.tick_size === undefined) ? "—"
-                 : trim(x.tick_size) + " = USD " + trim(x.tick_value);
+                 : trim(x.tick_size) + " = USD " + Number(x.tick_value).toFixed(2);
         return "<tr><td class='name'>" + x.name + "</td>"
           + "<td>" + x.eunify + "<br><span style='color:var(--ink-3)'>" + x.mt5 + "</span></td>"
           + "<td>" + x.unit + "</td>"
