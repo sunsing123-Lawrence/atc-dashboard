@@ -2,6 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f8fa">
 <title>工作平台</title>
@@ -154,7 +156,7 @@
     position:sticky;top:0;background:var(--navy-soft);color:var(--navy);font-weight:700;font-size:11.5px;
     letter-spacing:.2px;z-index:1;
   }
-  table.fx td.num,table.fx th.num{text-align:right;font-variant-numeric:tabular-nums}
+  table.fx td.num,table.fx th.num{text-align:right !important;font-variant-numeric:tabular-nums}
   table.fx th,table.fx td{vertical-align:middle}
   table.fx tr:hover td{background:rgba(31,58,104,.04)}
   table.fx td.name{white-space:normal;min-width:150px}
@@ -613,7 +615,7 @@
           + "<td>" + x.eunify + "<br><span style='color:var(--ink-3)'>" + x.mt5 + "</span></td>"
           + "<td>" + tick + "</td></tr>";
       }).join("");
-      tbl = '<div class="lab" style="font-size:12px;color:var(--ink-3);margin:16px 0 8px">產品規格（標準賬戶，每手）</div>'
+      tbl = '<div class="lab" style="font-size:12px;color:var(--ink-3);margin:16px 0 8px">產品規格（標準賬戶，每手）<span style="color:var(--ink-3);font-weight:400"> · 更新 2026-12-09 20:22</span></div>'
           + '<div class="fx-wrap"><table class="fx" style="min-width:820px"><thead>' + th + '</thead><tbody>' + tb + '</tbody></table></div>'
           + '<p class="fx-meta" style="margin-top:8px">過夜利息為 MT5 即時讀數（單位：年利率 %，負數＝收取）；星期三收市後持倉收三日息（MT5 三倍日 = 星期四）。香港金為點值式，以平台顯示為準。</p>';
     }
