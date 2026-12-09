@@ -364,11 +364,11 @@
       METALS.products.forEach(function(x){
         IDX.push({sec:"metals", title:x.name, sub:x.eunify + "／" + x.mt5,
                   tag:"金銀 · 產品規格", kw:x.mt5,
-                  hay:(x.name + " " + x.eunify + " " + x.mt5 + " 金銀 " + (x.unit || "")).toLowerCase()});
+                  hay:(x.name + " " + x.eunify + " " + x.mt5 + " 金銀 " + (x.unit || "") + " " + (x.name.indexOf("黃金")>-1?"gold 金價 黃金價":"") + (x.name.indexOf("白銀")>-1?"silver 銀價 白銀價":"")).toLowerCase()});
       });
       IDX.push({sec:"metals", title:"保證金／過夜利息表", sub:"5 隻貴金屬產品規格",
                 tag:"金銀 · 規格表", kw:"",
-                hay:"保證金 過夜利息 周末過市 利息 合約 規格 swap 交易規則 金銀"});
+                hay:"保證金 過夜利息 周末過市 利息 合約 規格 swap 交易規則 金銀 金價 銀價 黃金價 白銀價"});
     }
     IDX.push({sec:"stocks", title:"英皇交易寶", sub:"Emperor TradeGo", tag:"股票 · 平台", kw:"", hay:"交易寶 emperor tradego app"});
     IDX.push({sec:"stocks", title:"佣金收費", sub:"港股 0.15%／美股 0.15%", tag:"股票 · 收費", kw:"", hay:"佣金 收費 commission"});
@@ -398,7 +398,14 @@
     if (!hitsEl) return;
     if (!v){ hitsEl.className = "hits"; hitsEl.innerHTML = ""; return; }
     var vv = norm(v);
-    var h = IDX.filter(function(x){ return x.hay.indexOf(vv) > -1; }).slice(0, 8);
+    var mat = [];
+    IDX.forEach(function(x, i){
+      if (x.hay.indexOf(vv) === -1) return;
+      var key = norm(x.title + " " + (x.sub || "") + " " + (x.kw || ""));
+      mat.push({x:x, s:(key.indexOf(vv) > -1 ? 0 : 1), i:i});
+    });
+    mat.sort(function(a,b){ return a.s - b.s || a.i - b.i; });
+    var h = mat.slice(0, 12).map(function(o){ return o.x; });
     if (!h.length){ hitsEl.className = "hits"; hitsEl.innerHTML = ""; return; }
     hitsEl.innerHTML = h.map(function(x){
       return '<div class="hit"><span class="tag">'+x.tag+'</span><b>'+x.title+'</b>'
