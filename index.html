@@ -631,7 +631,8 @@
              + "<th class='num'>1 日利息（USD・1 手）</th>"
              + "<th>合約單位</th>"
              + "<th>平台代號（Eunify／MT5）</th>"
-             + "<th>最低波幅（tick = 每跳價值）</th></tr>";
+             + "<th>最低波幅（tick = 每跳價值）</th>"
+             + "<th class='num'>點差（即時）</th></tr>";
       var tb = prods.map(function(x){
         var trim = function(v){ var t = Number(v).toFixed(5).replace(/0+$/, "").replace(/\.$/, ""); return t === "" ? "0" : t; };
         var tick = (x.tick_size === null || x.tick_size === undefined) ? "—"
@@ -643,11 +644,13 @@
           + "<td class='num'>" + fnum(x.day_long_usd, 2) + "／" + fnum(x.day_short_usd, 2) + "</td>"
           + "<td>" + x.unit + "</td>"
           + "<td>" + x.eunify + "<br><span style='color:var(--ink-3)'>" + x.mt5 + "</span></td>"
-          + "<td>" + tick + "</td></tr>";
+          + "<td>" + tick + "</td>"
+          + "<td class='num'>" + Number(x.spread_abs).toFixed(x.digits > 2 ? 4 : 2).replace(/0+$/, "").replace(/\.$/, "")
+            + " " + (x.spread_ccy || "") + "<br><span style='color:var(--ink-3);font-size:11px'>" + x.spread_pts + " 點｜官網最低 " + x.spread_official + "</span></td></tr>";
       }).join("");
       tbl = '<div class="lab" style="font-size:12px;color:var(--ink-3);margin:16px 0 8px">產品規格（標準賬戶，每手）'
           + '<span style="color:var(--ink-3);font-weight:400"> · 利息計算 ' + (m.swap_calc || m.updated) + '</span></div>'
-          + '<div class="fx-wrap"><table class="fx" style="min-width:980px"><thead>' + th + '</thead><tbody>' + tb + '</tbody></table></div>'
+          + '<div class="fx-wrap"><table class="fx" style="min-width:1080px"><thead>' + th + '</thead><tbody>' + tb + '</tbody></table></div>'
           + '<p class="fx-meta" style="margin-top:8px">「1 日利息」按 MT5 即時價及年利率計算（價 × 合約 × 1 手 × 年利率 ÷ 360，香港金以點值折算；正數＝收取、負數＝付出）；星期三收市後持倉收三日息（MT5 三倍日 = 星期四）。香港金為點值式，以平台顯示為準。</p>';
     }
 
