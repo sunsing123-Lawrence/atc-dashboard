@@ -621,14 +621,9 @@
           + '<p class="fx-meta" style="margin-top:8px">過夜利息為 MT5 即時讀數（單位：年利率 %，負數＝收取）；星期三收市後持倉收三日息（MT5 三倍日 = 星期四）。香港金為點值式，以平台顯示為準。</p>';
     }
 
-    var sum = (d.summary || []).map(function(x){
-      return '<li style="margin:6px 0">'+x.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')+'</li>';
-    }).join("");
     root.innerHTML = '<p class="fx-meta">來源：'+m.source+'｜資料更新 '+m.updated+'｜抽取 '+m.extracted+' HKT<br>'+m.note+'</p>'
       + (files ? '<div class="lab" style="font-size:12px;color:var(--ink-3);margin-bottom:8px">文件</div>' + files : "")
       + tbl
-      + (sum ? '<div class="lab" style="font-size:12px;color:var(--ink-3);margin:16px 0 8px">官網內容摘要</div>'
-              + '<ul style="margin:0 0 8px;padding-left:20px;font-size:14px;line-height:1.75">' + sum + '</ul>' : "")
       + (links ? '<div class="lab" style="font-size:12px;color:var(--ink-3);margin:16px 0 8px">連結</div>' + links : "");
     root.querySelectorAll(".copy").forEach(function(b){
       b.addEventListener("click", function(){ copyText(b.dataset.url, b); });
