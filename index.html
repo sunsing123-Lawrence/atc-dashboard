@@ -341,6 +341,7 @@
   var q = document.getElementById("q");
   var hitsEl = document.getElementById("hits");
   var IDX = [];
+  var METALS = null;
 
   function buildIndex(){
     IDX = [];
@@ -359,17 +360,33 @@
     var to = document.querySelector('.tile[data-key="options"] p');
     if (tf && nf) tf.textContent = '期貨 ' + nf + ' 隻（美／港）、按金';
     if (to && no) to.textContent = '期權 ' + no + ' 隻、按金';
+    if (METALS && METALS.products){
+      METALS.products.forEach(function(x){
+        IDX.push({sec:"metals", title:x.name, sub:x.eunify + "／" + x.mt5,
+                  tag:"金銀 · 產品規格", kw:x.mt5,
+                  hay:(x.name + " " + x.eunify + " " + x.mt5 + " 金銀 黃金 白銀 過夜利息 保證金 香港金 公斤條 公斤銀").toLowerCase()});
+      });
+    }
     IDX.push({sec:"stocks", title:"英皇交易寶", sub:"Emperor TradeGo", tag:"股票 · 平台", kw:"", hay:"交易寶 emperor tradego app"});
     IDX.push({sec:"stocks", title:"佣金收費", sub:"港股 0.15%／美股 0.15%", tag:"股票 · 收費", kw:"", hay:"佣金 收費 commission"});
   }
 
   function preloadIndex(){
     var need = ["futures","options"].filter(function(k){ return !TABLES[k].data; });
-    if (!need.length){ buildIndex(); return; }
-    Promise.all(need.map(function(k){
+    if (!need.length){
+      if (!METALS){
+        fetch("data/metals.json", {cache:"no-store"}).then(function(r){ return r.json(); })
+          .then(function(j){ METALS = j; buildIndex(); }).catch(buildIndex);
+      } else { buildIndex(); }
+      return;
+    }
+    var jobs = need.map(function(k){
       return fetch(TABLES[k].url, {cache:"no-store"}).then(function(r){ return r.json(); })
         .then(function(j){ TABLES[k].data = j; });
-    })).then(buildIndex).catch(buildIndex);
+    });
+    jobs.push(fetch("data/metals.json", {cache:"no-store"}).then(function(r){ return r.json(); })
+      .then(function(j){ METALS = j; }).catch(function(){}));
+    Promise.all(jobs).then(buildIndex).catch(buildIndex);
   }
 
   function norm(s){ return (s || "").replace(/恆/g, "恒").replace(/滙/g, "匯").toLowerCase(); }
