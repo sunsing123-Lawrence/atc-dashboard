@@ -1,14 +1,15 @@
 {
  "meta": {
   "source": "英皇金業官網（保證金要求／最低買賣差價）＋ MT5 終端（EmperorIntlBullion-Trade）＋ 交易規則 PDF 2026-09-24",
-  "updated": "2026-12-09 20:34",
+  "updated": "2026-12-09 22:18",
   "extracted": "2026-12-09 15:40",
   "note": "PDF 為原檔未修改；保證金為標準賬戶每手，週末過市按 3 倍計；過夜利息為 MT5 即時年利率。",
   "fx": {
    "USDCNH": 6.6756,
    "USDHKD": 7.8
   },
-  "swap_calc": "2026-12-09 20:34 HKT（MT5 即時價／年利率，公式：價 × 合約 × 手數 × 年利率 ÷ 360）"
+  "swap_calc": "2026-12-09 20:34 HKT（MT5 即時價／年利率，公式：價 × 合約 × 手數 × 年利率 ÷ 360）",
+  "spread_calc": "2026-12-09 22:18 HKT（MT5 即時 bid/ask）"
  },
  "files": [
   {
@@ -47,7 +48,11 @@
    "ask": 3776.63,
    "day_long_usd": -62.94,
    "day_short_usd": 36.71,
-   "swap_price": 3776.15
+   "swap_price": 3776.15,
+   "spread_pts": 45,
+   "spread_abs": 0.45,
+   "spread_ccy": "USD",
+   "spread_official": 0.27
   },
   {
    "name": "現貨白銀",
@@ -71,7 +76,11 @@
    "ask": 45.205,
    "day_long_usd": -54.96,
    "day_short_usd": 23.56,
-   "swap_price": 45.228
+   "swap_price": 45.228,
+   "spread_pts": 40,
+   "spread_abs": 0.04,
+   "spread_ccy": "USD",
+   "spread_official": 0.04
   },
   {
    "name": "香港金",
@@ -95,7 +104,11 @@
    "ask": 35119.0,
    "day_long_usd": -83.33,
    "day_short_usd": 32.05,
-   "swap_price": 35110.0
+   "swap_price": 35110.0,
+   "spread_pts": 7,
+   "spread_abs": 7.0,
+   "spread_ccy": "HKD",
+   "spread_official": 7.0
   },
   {
    "name": "人民幣公斤條",
@@ -119,7 +132,11 @@
    "ask": 810.74,
    "day_long_usd": -21.08,
    "day_short_usd": 4.22,
-   "swap_price": 810.41
+   "swap_price": 810.41,
+   "spread_pts": 25,
+   "spread_abs": 0.25,
+   "spread_ccy": "CNH",
+   "spread_official": 0.25
   },
   {
    "name": "人民幣公斤銀",
@@ -143,7 +160,11 @@
    "ask": 9.7244,
    "day_long_usd": -31.24,
    "day_short_usd": 11.09,
-   "swap_price": 9.6876
+   "swap_price": 9.6876,
+   "spread_pts": 500,
+   "spread_abs": 0.05,
+   "spread_ccy": "CNH",
+   "spread_official": 0.05
   }
  ]
 }
