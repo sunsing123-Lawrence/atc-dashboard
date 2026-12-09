@@ -586,11 +586,42 @@
         + '<a href="'+l.url+'" target="_blank" rel="noopener">開啟</a>'
         + '<button class="copy" data-url="'+l.url.replace(/"/g,"&quot;")+'">複製連結</button></div>';
     }).join("");
+    var prods = d.products || [];
+    var tbl = "";
+    if (prods.length){
+      var fnum = function(v, dg){
+        if (v === null || v === undefined) return "—";
+        return Number(v).toFixed(dg === undefined ? 2 : dg).replace(/\.00$/, "");
+      };
+      var th = "<tr><th>產品</th><th>平台代號<br><span style='font-weight:400'>Eunify／MT5</span></th><th>合約單位</th>"
+             + "<th>最低波幅<br><span style='font-weight:400'>tick = 每跳價值</span></th>"
+             + "<th class='num'>保證金<br><span style='font-weight:400'>標準／迷你</span></th>"
+             + "<th class='num'>週末過市<br><span style='font-weight:400'>×3</span></th>"
+             + "<th class='num'>過夜利息<br><span style='font-weight:400'>長倉</span></th>"
+             + "<th class='num'>過夜利息<br><span style='font-weight:400'>短倉</span></th></tr>";
+      var tb = prods.map(function(x){
+        var tick = (x.tick_size === null || x.tick_size === undefined) ? "—"
+                 : fnum(x.tick_size, 5) + " = USD " + fnum(x.tick_value, 2);
+        return "<tr><td class='name'>" + x.name + "</td>"
+          + "<td>" + x.eunify + "<br><span style='color:var(--ink-3)'>" + x.mt5 + "</span></td>"
+          + "<td>" + x.unit + "</td>"
+          + "<td>" + tick + "</td>"
+          + "<td class='num'>" + x.margin_std.toLocaleString() + "／" + x.margin_mini.toLocaleString() + "</td>"
+          + "<td class='num'>" + x.margin_weekend.toLocaleString() + "</td>"
+          + "<td class='num'>" + fnum(x.swap_long, 2) + "</td>"
+          + "<td class='num'>" + fnum(x.swap_short, 2) + "</td></tr>";
+      }).join("");
+      tbl = '<div class="lab" style="font-size:12px;color:var(--ink-3);margin:16px 0 8px">產品規格（標準賬戶，每手）</div>'
+          + '<div class="fx-wrap"><table class="fx" style="min-width:820px"><thead>' + th + '</thead><tbody>' + tb + '</tbody></table></div>'
+          + '<p class="fx-meta" style="margin-top:8px">過夜利息為 MT5 即時讀數（單位：年利率 %，負數＝收取）；星期三收市後持倉收三日息（MT5 三倍日 = 星期四）。香港金為點值式，以平台顯示為準。</p>';
+    }
+
     var sum = (d.summary || []).map(function(x){
       return '<li style="margin:6px 0">'+x.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')+'</li>';
     }).join("");
     root.innerHTML = '<p class="fx-meta">來源：'+m.source+'｜資料更新 '+m.updated+'｜抽取 '+m.extracted+' HKT<br>'+m.note+'</p>'
       + (files ? '<div class="lab" style="font-size:12px;color:var(--ink-3);margin-bottom:8px">文件</div>' + files : "")
+      + tbl
       + (sum ? '<div class="lab" style="font-size:12px;color:var(--ink-3);margin:16px 0 8px">官網內容摘要</div>'
               + '<ul style="margin:0 0 8px;padding-left:20px;font-size:14px;line-height:1.75">' + sum + '</ul>' : "")
       + (links ? '<div class="lab" style="font-size:12px;color:var(--ink-3);margin:16px 0 8px">連結</div>' + links : "");
