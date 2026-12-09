@@ -364,8 +364,11 @@
       METALS.products.forEach(function(x){
         IDX.push({sec:"metals", title:x.name, sub:x.eunify + "／" + x.mt5,
                   tag:"金銀 · 產品規格", kw:x.mt5,
-                  hay:(x.name + " " + x.eunify + " " + x.mt5 + " 金銀 黃金 白銀 過夜利息 保證金 香港金 公斤條 公斤銀").toLowerCase()});
+                  hay:(x.name + " " + x.eunify + " " + x.mt5 + " 金銀 " + (x.unit || "")).toLowerCase()});
       });
+      IDX.push({sec:"metals", title:"保證金／過夜利息表", sub:"5 隻貴金屬產品規格",
+                tag:"金銀 · 規格表", kw:"",
+                hay:"保證金 過夜利息 周末過市 利息 合約 規格 swap 交易規則 金銀"});
     }
     IDX.push({sec:"stocks", title:"英皇交易寶", sub:"Emperor TradeGo", tag:"股票 · 平台", kw:"", hay:"交易寶 emperor tradego app"});
     IDX.push({sec:"stocks", title:"佣金收費", sub:"港股 0.15%／美股 0.15%", tag:"股票 · 收費", kw:"", hay:"佣金 收費 commission"});
