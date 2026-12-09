@@ -158,6 +158,7 @@
   }
   table.fx td.num,table.fx th.num{text-align:right !important;font-variant-numeric:tabular-nums}
   table.fx th,table.fx td{vertical-align:middle}
+  table.fx th{white-space:nowrap}
   table.fx tr:hover td{background:rgba(31,58,104,.04)}
   table.fx td.name{white-space:normal;min-width:150px}
   .up{color:#c62828}.down{color:#2e7d4f}
@@ -597,12 +598,12 @@
         return Number(v).toFixed(dg === undefined ? 2 : dg).replace(/\.00$/, "");
       };
       var th = "<tr><th>產品</th>"
-             + "<th class='num'>保證金<br><span style='font-weight:400'>標準／迷你（每手）</span></th>"
-             + "<th class='num'>周末過市<br><span style='font-weight:400'>×3</span></th>"
-             + "<th class='num'>過夜利息<br><span style='font-weight:400'>長倉／短倉</span></th>"
+             + "<th class='num'>保證金（標準／迷你・每手）</th>"
+             + "<th class='num'>周末過市（×3）</th>"
+             + "<th class='num'>過夜利息（長／短）</th>"
              + "<th>合約單位</th>"
-             + "<th>平台代號<br><span style='font-weight:400'>Eunify／MT5</span></th>"
-             + "<th>最低波幅<br><span style='font-weight:400'>tick = 每跳價值</span></th></tr>";
+             + "<th>平台代號（Eunify／MT5）</th>"
+             + "<th>最低波幅（tick = 每跳價值）</th></tr>";
       var tb = prods.map(function(x){
         var trim = function(v){ var t = Number(v).toFixed(5).replace(/0+$/, "").replace(/\.$/, ""); return t === "" ? "0" : t; };
         var tick = (x.tick_size === null || x.tick_size === undefined) ? "—"
@@ -615,8 +616,8 @@
           + "<td>" + x.eunify + "<br><span style='color:var(--ink-3)'>" + x.mt5 + "</span></td>"
           + "<td>" + tick + "</td></tr>";
       }).join("");
-      tbl = '<div class="lab" style="font-size:12px;color:var(--ink-3);margin:16px 0 8px">產品規格（標準賬戶，每手）<span style="color:var(--ink-3);font-weight:400"> · 更新 2026-12-09 20:22</span></div>'
-          + '<div class="fx-wrap"><table class="fx" style="min-width:820px"><thead>' + th + '</thead><tbody>' + tb + '</tbody></table></div>'
+      tbl = '<div class="lab" style="font-size:12px;color:var(--ink-3);margin:16px 0 8px">產品規格（標準賬戶，每手）<span style="color:var(--ink-3);font-weight:400"> · 更新 2026-12-09 20:24</span></div>'
+          + '<div class="fx-wrap"><table class="fx" style="min-width:980px"><thead>' + th + '</thead><tbody>' + tb + '</tbody></table></div>'
           + '<p class="fx-meta" style="margin-top:8px">過夜利息為 MT5 即時讀數（單位：年利率 %，負數＝收取）；星期三收市後持倉收三日息（MT5 三倍日 = 星期四）。香港金為點值式，以平台顯示為準。</p>';
     }
 
