@@ -600,8 +600,9 @@
              + "<th class='num'>過夜利息<br><span style='font-weight:400'>長倉</span></th>"
              + "<th class='num'>過夜利息<br><span style='font-weight:400'>短倉</span></th></tr>";
       var tb = prods.map(function(x){
+        var trim = function(v){ var t = Number(v).toFixed(5).replace(/0+$/, "").replace(/\.$/, ""); return t === "" ? "0" : t; };
         var tick = (x.tick_size === null || x.tick_size === undefined) ? "—"
-                 : fnum(x.tick_size, 5) + " = USD " + fnum(x.tick_value, 2);
+                 : trim(x.tick_size) + " = USD " + trim(x.tick_value);
         return "<tr><td class='name'>" + x.name + "</td>"
           + "<td>" + x.eunify + "<br><span style='color:var(--ink-3)'>" + x.mt5 + "</span></td>"
           + "<td>" + x.unit + "</td>"
