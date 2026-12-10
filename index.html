@@ -236,10 +236,10 @@
     </button>
 
     <button class="tile" data-key="fx" data-search="外匯 外滙 貨幣 匯率 美元 歐元 日圓 央行 利率">
-      <span class="badge">優先</span>
+      <span class="badge">已上線</span>
       <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg></span>
       <h3>外匯</h3>
-      <p>主要貨幣對、央行利率</p>
+      <p>官方連結、交易概要</p>
     </button>
 
     <button class="tile" data-key="other" data-search="其它 其他 文件 連結 PDF 官網 報告 筆記 工具 課堂">
@@ -285,7 +285,7 @@
     futures: {title:"期貨",  sub:"交易所、合約單位、按金", body:'<div id="fxRoot">載入中…</div>'},
     options: {title:"期權",  sub:"交易所、合約單位、按金", body:'<div id="optRoot">載入中…</div>'},
     metals:  {title:"金銀",  sub:"產品規格、過夜利息、交易規則", body:'<div id="metRoot">載入中…</div>'},
-    fx:      {title:"外匯",  sub:"主要貨幣對、央行利率、下次議息", body:null},
+    fx:      {title:"外匯",  sub:"官方連結、交易概要", body:'<div id="forexRoot">載入中…</div>'},
     other:   {title:"其它",  sub:"文件、官網連結", body:'<div id="othRoot">載入中…</div>'}
   };
 
@@ -313,6 +313,7 @@
     if (key === "options") loadOptions();
     if (key === "other") loadOthers();
     if (key === "metals") loadMetals();
+    if (key === "fx") loadFx();
     panel.scrollIntoView({behavior:"smooth", block:"start"});
     history.replaceState(null, "", "#"+key);
   }
@@ -599,6 +600,42 @@
   var OTH = {data: null};
 
   function fmtKB(n){ return n ? (n/1024 >= 1024 ? (n/1048576).toFixed(1)+" MB" : Math.round(n/1024)+" KB") : ""; }
+
+  // ---------- 外匯（data/fx.json） ----------
+  var FX = {data: null};
+
+  function renderFx(){
+    var root = document.getElementById("forexRoot");
+    if (!root || !FX.data) return;
+    var d = FX.data, m = d.meta || {};
+    var links = (d.links || []).map(function(l){
+      return '<div class="plat"><div class="nm">'+l.name
+        + '<div style="font-size:11.5px;color:var(--ink-3);font-weight:400;margin-top:3px;word-break:break-all">'+l.url+'</div></div>'
+        + '<a href="'+l.url+'" target="_blank" rel="noopener">開啟</a>'
+        + '<button class="copy" data-url="'+l.url.replace(/"/g,"&quot;")+'">複製連結</button></div>';
+    }).join("");
+    var sum = (d.summary || []).map(function(x){
+      return '<li style="margin:6px 0">'+x.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')+'</li>';
+    }).join("");
+    root.innerHTML = '<p class="fx-meta">來源：'+m.source+'｜資料更新 '+m.updated+'｜抽取 '+m.extracted+' HKT<br>'+m.note+'</p>'
+      + (sum ? '<div class="lab" style="font-size:12px;color:var(--ink-3);margin:8px 0 8px">官網內容摘要</div>'
+              + '<ul style="margin:0 0 8px;padding-left:20px;font-size:14px;line-height:1.75">' + sum + '</ul>' : "")
+      + (links ? '<div class="lab" style="font-size:12px;color:var(--ink-3);margin:16px 0 8px">連結</div>' + links : "");
+    root.querySelectorAll(".copy").forEach(function(b){
+      b.addEventListener("click", function(){ copyText(b.dataset.url, b); });
+    });
+  }
+
+  function loadFx(){
+    if (FX.data) { renderFx(); return; }
+    fetch("data/fx.json", {cache:"no-store"})
+      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(j){ FX.data = j; renderFx(); })
+      .catch(function(e){
+        var root = document.getElementById("forexRoot");
+        if (root) root.innerHTML = '<div class="empty"><strong>資料載入失敗</strong>（'+e.message+'）</div>';
+      });
+  }
 
   // ---------- 金銀（data/metals.json） ----------
   var MET = {data: null};
