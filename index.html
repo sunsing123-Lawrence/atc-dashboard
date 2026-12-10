@@ -358,7 +358,7 @@
     var no = (TABLES.options.data && TABLES.options.data.items || []).length;
     var tf = document.querySelector('.tile[data-key="futures"] p');
     var to = document.querySelector('.tile[data-key="options"] p');
-    if (tf && nf) tf.textContent = '期貨 ' + nf + ' 隻（美／港）、按金';
+    if (tf && nf) tf.textContent = '期貨 ' + nf + ' 隻（美／港／新／英）、按金';
     if (to && no) to.textContent = '期權 ' + no + ' 隻、按金';
     if (METALS && METALS.products){
       METALS.products.forEach(function(x){
