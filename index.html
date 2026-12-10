@@ -675,7 +675,7 @@
         var trim = function(v){ var t = Number(v).toFixed(5).replace(/0+$/, "").replace(/\.$/, ""); return t === "" ? "0" : t; };
         var tick = (x.tick_size === null || x.tick_size === undefined) ? "—"
                  : trim(x.tick_size) + " = USD " + Number(x.tick_value).toFixed(2);
-        return "<tr><td class='name'>" + x.name + "</td>"
+        return "<tr><td class='name'><b>" + x.name + "</b></td>"
           + "<td class='num'>" + x.margin_std.toLocaleString() + "／" + x.margin_mini.toLocaleString() + "</td>"
           + "<td class='num'>" + x.margin_weekend.toLocaleString() + "</td>"
           + "<td class='num'>" + fnum(x.swap_long, 2) + "／" + fnum(x.swap_short, 2) + "</td>"
