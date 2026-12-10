@@ -5,7 +5,7 @@
   "extracted": "2026-12-03 20:36",
   "count": 55,
   "note": "按金及收費會隨交易所調整；交易時間為香港時間（夏令時提前 1 小時）；每朝 08:00 自動核對港期按金",
-  "updated": "2026-12-10 09:47"
+  "updated": "2026-12-10 09:55"
  },
  "items": [
   {
@@ -608,7 +608,7 @@
    "alias": "HTI 科指 恒生科技"
   },
   {
-   "cat": "新加坡指數",
+   "cat": "新加坡期貨",
    "exchange": "SGX",
    "sp": "CN",
    "code": "CN",
@@ -622,7 +622,7 @@
    "fee": 1.1
   },
   {
-   "cat": "新加坡指數",
+   "cat": "新加坡期貨",
    "exchange": "SGX",
    "sp": "STWN",
    "code": "STWN",
@@ -636,7 +636,7 @@
    "fee": 1.5
   },
   {
-   "cat": "新加坡指數",
+   "cat": "新加坡期貨",
    "exchange": "SGX",
    "sp": "SGP",
    "code": "SGP",
@@ -650,7 +650,7 @@
    "fee": 2.05
   },
   {
-   "cat": "新加坡指數",
+   "cat": "新加坡期貨",
    "exchange": "SGX",
    "sp": "SSI",
    "code": "SSI",
@@ -678,7 +678,7 @@
    "fee": 2.2
   },
   {
-   "cat": "金屬及能源",
+   "cat": "英國期貨",
    "exchange": "LME",
    "sp": "LAH",
    "code": "UKA",
@@ -692,7 +692,7 @@
    "fee": 3.38
   },
   {
-   "cat": "金屬及能源",
+   "cat": "英國期貨",
    "exchange": "LME",
    "sp": "LCA",
    "code": "UKC",
@@ -706,7 +706,7 @@
    "fee": 3.38
   },
   {
-   "cat": "金屬及能源",
+   "cat": "英國期貨",
    "exchange": "LME",
    "sp": "LPB",
    "code": "UKL",
@@ -720,7 +720,7 @@
    "fee": 3.38
   },
   {
-   "cat": "金屬及能源",
+   "cat": "英國期貨",
    "exchange": "LME",
    "sp": "LSN",
    "code": "UKT",
@@ -734,7 +734,7 @@
    "fee": 3.38
   },
   {
-   "cat": "金屬及能源",
+   "cat": "英國期貨",
    "exchange": "LME",
    "sp": "LZS",
    "code": "UKZ",
@@ -748,7 +748,7 @@
    "fee": 3.38
   },
   {
-   "cat": "外匯及利率",
+   "cat": "新加坡期貨",
    "exchange": "SGX",
    "sp": "SUC",
    "code": "UC",
