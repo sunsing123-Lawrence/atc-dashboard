@@ -459,7 +459,8 @@
     options: {root:"optRoot", url:"data/options.json", data:null, kw:"", cat:"全部", opt:true}
   };
 
-  function ccyOf(x){ return x.ccy === "HKD" ? "HK$" : (x.ccy === "CNY" ? "RMB " : "US$"); }
+  function ccyOf(x){ var m = {HKD:"HK$", CNY:"RMB ", CNH:"RMB ", SGD:"SG$", JPY:"JP¥", USD:"US$"};
+    return m[x.ccy] || "US$"; }
   function fmtNum(n){ return (n === null || n === undefined) ? "—" : Number(n).toLocaleString("en-US"); }
 
   function renderTable(key){
