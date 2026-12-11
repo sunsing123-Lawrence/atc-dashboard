@@ -11,7 +11,7 @@
   "swap_calc": "2026-12-11 10:16 HKT（以 05:59 結算價計）",
   "spread_calc": "2026-12-09 22:18 HKT（MT5 即時 bid/ask）",
   "mt5_time_offset_h": 8,
-  "fx_calc": "2026-12-11 10:16 HKT（MT5 bid）"
+  "fx_calc": "2026-12-11 10:16 HKT・MT5 bid"
  },
  "files": [
   {
@@ -143,7 +143,7 @@
    "swap_price": 791.21,
    "spread_pts": 25,
    "spread_abs": 0.25,
-   "spread_ccy": "CNH",
+   "spread_ccy": "CNY",
    "spread_official": 0.25,
    "tick_ccy": "CNY",
    "tick_native": 10.0
@@ -173,7 +173,7 @@
    "swap_price": 9.2471,
    "spread_pts": 500,
    "spread_abs": 0.05,
-   "spread_ccy": "CNH",
+   "spread_ccy": "CNY",
    "spread_official": 0.05,
    "tick_ccy": "CNY",
    "tick_native": 10.0
