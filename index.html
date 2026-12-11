@@ -689,7 +689,7 @@
       tbl = '<div class="lab" style="font-size:12px;color:var(--ink-3);margin:16px 0 8px">產品規格（標準賬戶，每手）'
           + '<span style="color:var(--ink-3);font-weight:400"> · 利息計算 ' + (m.swap_calc || m.updated) + '</span></div>'
           + '<div class="fx-wrap"><table class="fx" style="min-width:1080px"><thead>' + th + '</thead><tbody>' + tb + '</tbody></table></div>'
-          + '<p class="fx-meta" style="margin-top:8px">「1 日利息」按 MT5 即時價及年利率計算（價 × 合約 × 1 手 × 年利率 ÷ 360，香港金以點值折算；正數＝收取、負數＝付出）；星期三收市後持倉收三日息（MT5 三倍日 = 星期四）。香港金為點值式，以平台顯示為準。</p>';
+          + '<p class="fx-meta" style="margin-top:8px">「1 日利息」按每晚 05:59 HKT 結算價及 MT5 年利率計算（每日 08:00 自動重算）（價 × 合約 × 1 手 × 年利率 ÷ 360，香港金以點值折算；正數＝收取、負數＝付出）；星期三收市後持倉收三日息（MT5 三倍日 = 星期四）。香港金為點值式，以平台顯示為準。</p>';
     }
 
     root.innerHTML = '<p class="fx-meta">來源：'+m.source+'｜資料更新 '+m.updated+'｜抽取 '+m.extracted+' HKT<br>'+m.note+'</p>'
