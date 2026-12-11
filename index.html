@@ -161,6 +161,7 @@
   table.fx th{white-space:nowrap}
   table.fx tr:hover td{background:rgba(31,58,104,.04)}
   table.fx td.name{white-space:normal;min-width:150px}
+  table.fx td.tick{white-space:normal;min-width:170px;line-height:1.45}
   .up{color:#c62828}.down{color:#2e7d4f}
 
   /* 股票區 */
@@ -690,13 +691,13 @@
           + "<td class='num'>" + fnum(x.day_long_usd, 2) + "／" + fnum(x.day_short_usd, 2) + "</td>"
           + "<td>" + x.unit + "</td>"
           + "<td>" + x.eunify + "<br><span style='color:var(--ink-3)'>" + x.mt5 + "</span></td>"
-          + "<td>" + tick + "</td>"
+          + "<td class='tick'>" + tick + "</td>"
           + "<td class='num'>" + Number(x.spread_abs).toFixed(x.digits > 2 ? 4 : 2).replace(/0+$/, "").replace(/\.$/, "")
             + " " + (x.spread_ccy || "").replace("CNH","CNY") + "<br><span style='color:var(--ink-3);font-size:11px'>" + x.spread_pts + " 點｜官網最低 " + x.spread_official + "</span></td></tr>";
       }).join("");
       tbl = '<div class="lab" style="font-size:12px;color:var(--ink-3);margin:16px 0 8px">產品規格（標準賬戶，每手）'
           + '<span style="color:var(--ink-3);font-weight:400"> · 利息計算 ' + (m.swap_calc || m.updated) + '</span></div>'
-          + '<div class="fx-wrap"><table class="fx" style="min-width:1080px"><thead>' + th + '</thead><tbody>' + tb + '</tbody></table></div>'
+          + '<div class="fx-wrap"><table class="fx" style="min-width:1010px"><thead>' + th + '</thead><tbody>' + tb + '</tbody></table></div>'
           + '<p class="fx-meta" style="margin-top:8px">「1 日利息」按每晚 05:59 HKT 結算價及 MT5 年利率計算（每日 08:00 自動重算）（價 × 合約 × 1 手 × 年利率 ÷ 360，香港金以點值折算；正數＝收取、負數＝付出）；星期三收市後持倉收三日息（MT5 三倍日 = 星期四）。香港金為點值式，以平台顯示為準。<br>每跳價值（USD）按 USDHKD <b>' + ((m.fx && m.fx.USDHKD) || '—') + '</b>、USDCNH <b>' + ((m.fx && m.fx.USDCNH) || '—') + '</b> 折算（' + (m.fx_calc || m.updated) + '），匯率每日 08:00 自動更新；≈ 代表折算值。</p>';
     }
 
