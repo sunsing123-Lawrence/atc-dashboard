@@ -681,10 +681,10 @@
           var tc = x.tick_ccy || "USD";
           var sz = trim(x.tick_size);
           var usd = Number(x.tick_value).toFixed(2);
-          if (tc === "USD") return sz + " ＝ US$" + usd + "／手";
+          if (tc === "USD") return sz + " ＝ US$" + usd;
           var nat = (x.tick_native === null || x.tick_native === undefined) ? null : Number(x.tick_native);
           var natStr = (nat === null ? "—" : (tc === "HKD" ? "HK$" : "CNY") + nat.toLocaleString());
-          return sz + " ＝ " + natStr + "／手 ≈ US$" + usd;
+          return sz + " ＝ " + natStr + " ≈ US$" + usd;
         })();
         return "<tr><td class='name'><b>" + x.name + "</b></td>"
           + "<td class='num'>" + x.margin_std.toLocaleString() + "／" + x.margin_mini.toLocaleString() + "</td>"
