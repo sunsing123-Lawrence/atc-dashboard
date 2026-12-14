@@ -506,7 +506,9 @@
     }
     root.innerHTML =
       '<p class="fx-meta">共 <b>'+items.length+'</b> 個產品｜按金：US$／HK$／RMB｜來源：'+meta.source
-      + '（生效日 '+meta.effective+'，抽取 '+meta.extracted+' HKT）<br>'+(meta.note || "")+"</p>"
+      + '（生效日 '+meta.effective+'，抽取 '+meta.extracted+' HKT）'
+      + (key === "futures" && meta.updated ? '｜<b>按金核對 '+meta.updated+'</b>' + (meta.hkex_file ? '（HKEX 檔案 '+meta.hkex_file+'）' : '') : '')
+      + '<br>'+(meta.note || "")+"</p>"
       + '<div class="fx-bar">'+chips + (st.kw ? ' <button class="chip on" id="clr_'+key+'">✕ 清除「'+st.kw+'」</button>' : "") + "</div>"
       + '<div class="fx-wrap"><table class="fx"><thead><tr>'+head+"</tr></thead><tbody>"
       + (body || '<tr><td colspan="'+span+'" style="text-align:center;color:var(--ink-3)">冇符合嘅產品</td></tr>')
