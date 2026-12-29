@@ -1,11 +1,11 @@
 {
  "meta": {
   "source": "Google Drive／AI LC／工作平台／其它",
-  "updated": "2026-12-03 21:54",
-  "extracted": "2026-12-03 21:56",
+  "updated": "2026-12-29 13:44",
+  "extracted": "2026-12-29 13:44",
   "note": "PDF 為原檔，未作任何修改；另附英皇官網連結。",
-  "checked": "2026-12-14 09:25 HKT",
-  "checked_note": "連結核對 2/2 正常（2026-12-14 09:25）"
+  "checked": "2026-12-29 13:44 HKT",
+  "checked_note": "連結核對 3/3 正常（2026-12-29 13:44）"
  },
  "files": [
   {
@@ -24,6 +24,10 @@
   {
    "name": "英皇金業官網",
    "url": "https://www.empfs.com/"
+  },
+  {
+   "name": "重要通知：SPTrader Pro HD 停用及升級至 SPTraderX（2026-10-28）",
+   "url": "https://www.emperorcapital.com/tc/latest-news/2026/oct/20261028-announement/"
   }
  ]
 }
